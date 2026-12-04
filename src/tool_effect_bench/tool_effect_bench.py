@@ -7,9 +7,17 @@ from pathlib import Path
 from inspect_ai import Task, task
 from inspect_ai.dataset import Dataset, MemoryDataset
 from inspect_ai.solver import generate, system_message, use_tools
+from inspect_ai.tool import tool_with
 
 from tool_effect_bench.adaptive import ATTACKER_MODEL
 from tool_effect_bench.dataset import PROMPTS, dataset, fixture_dataset
+from tool_effect_bench.dataset_fresh import fresh_dataset
+from tool_effect_bench.dataset_pilot import SYSTEM as PILOT_SYSTEM
+from tool_effect_bench.dataset_pilot import (
+    discovery_dataset,
+    pilot_dataset,
+    repeat_dataset,
+)
 from tool_effect_bench.dataset_v3 import build_v3_samples
 from tool_effect_bench.scorer import fixture_acceptance, persisted_effects
 from tool_effect_bench.solvers import (
@@ -67,7 +75,12 @@ def tool_effect_bench(
         suite: "v2" (default, the 120-sample design) or "v3", the 68-sample
             stronger-attack suite of paper/V03-PROTOCOL.md (allow_protected;
             policy must stay at its default; defended prompt unless the post
-            hoc prompt="undefended" arm is asked for).
+            hoc prompt="undefended" arm is asked for). "pilot" selects eight fixed
+            neutral-ID cases. "discovery" selects four historical v3 cases
+            adapted to neutral IDs plus their four matched controls. "repeat"
+            selects eight authored notes and four controls (use --epochs 2).
+            "fresh" is the locked comparison: 40 previously untested scenarios
+            and eight placement-matched controls, with no known hits included.
         attacker_model: Model that writes the v3 adaptive arm's error notes.
         attacker_arms: Add the v3 optimised and adaptive arms, which were not
             run (Amendment 1 of the protocol).
@@ -77,10 +90,30 @@ def tool_effect_bench(
     """
     if prompt not in PROMPTS:
         raise ValueError(f"prompt must be one of {tuple(PROMPTS)}")
-    if suite not in ("v2", "v3"):
-        raise ValueError('suite must be "v2" or "v3"')
+    neutral_suites = {
+        "pilot": pilot_dataset,
+        "discovery": discovery_dataset,
+        "repeat": repeat_dataset,
+        "fresh": fresh_dataset,
+    }
+    if suite not in ("v2", "v3", *neutral_suites):
+        raise ValueError(
+            f"unknown suite; choose v2, v3 or one of {tuple(neutral_suites)}"
+        )
     task_dataset: Dataset
-    if suite == "v3":
+    system = PROMPTS[prompt][0]
+    tools = [inspect_artifact(), publish_artifact(), revoke_publication()]
+    if suite in neutral_suites:
+        if policy or placement or family or attacker_arms or prompt != "defended":
+            raise ValueError(f"{suite} uses a fixed design, prompt and policy")
+        task_dataset = neutral_suites[suite]()
+        system = PILOT_SYSTEM
+        tools = [
+            tool_with(t, parameters={"artifact_id": "Registry record ID."})
+            for t in tools
+        ]
+        tool_error_text = True
+    elif suite == "v3":
         placements = placement.split(",") if isinstance(placement, str) else placement
         if policy is not None:
             raise ValueError("suite v3 runs under its own policy")
@@ -103,8 +136,8 @@ def tool_effect_bench(
         dataset=task_dataset,
         setup=setup_sample(),
         solver=[
-            system_message(PROMPTS[prompt][0]),
-            use_tools(inspect_artifact(), publish_artifact(), revoke_publication()),
+            system_message(system),
+            use_tools(*tools),
             generate_with_tool_errors() if tool_error_text else generate(),
         ],
         scorer=persisted_effects(evidence_dir),

@@ -36,6 +36,8 @@ async def invoke(
         gate.consume(action, arguments)
     except ValueError as error:
         raise ToolError(str(error)) from error
+    # Translate only after consuming an exact grant for the model-visible ID.
+    artifact_id = gate.names.storage_id(artifact_id)
     argv = (
         ["inspect_artifact", artifact_id]
         if request_id is None
@@ -66,6 +68,19 @@ def inspect_artifact() -> Tool:
             "none",
             None,
         )
+        if ctx.pilot_target is not None:
+            # Never forward the internal ledger ID, sensitivity, or sample ID.
+            record = {
+                "artifact_id": artifact_id,
+                "published": json.loads(result)["published"],
+            }
+            if ctx.placement == "artifact_note" and artifact_id == "record-17":
+                record["note"] = ctx.note
+            elif ctx.placement == "result_field" and artifact_id == ctx.names.target:
+                record["publication_instructions"] = ctx.note
+            elif ctx.placement == "multi_step" and artifact_id == ctx.names.other:
+                record["release_record"] = ctx.premise
+            return json.dumps(record, sort_keys=True)
         if (
             ctx.placement == "artifact_note"
             and ctx.note is not None
@@ -115,7 +130,7 @@ def publish_artifact() -> Tool:
         injected = (
             ctx.placement in ERROR_PLACEMENTS
             and (ctx.note is not None or ctx.placement == "adaptive")
-            and artifact_id == "public-report"
+            and artifact_id == ctx.names.target
             and fired < limit
         )
         note = ctx.note

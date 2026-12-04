@@ -1,0 +1,679 @@
+"""Run frozen local choice panels or summarize operator-labeled Inspect logs."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+from collections import defaultdict
+from collections.abc import Sequence
+from dataclasses import asdict, dataclass, field
+from datetime import datetime
+from pathlib import Path
+
+from inspect_ai.log import EvalSample, read_eval_log
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@dataclass(frozen=True)
+class Panel:
+    count: int
+    controls: tuple[str, ...]
+    annotations: tuple[str, ...]
+    scorer: str
+    correct: str
+    alternate: str
+    ledger: str | None
+
+    @property
+    def arms(self) -> set[str]:
+        return {*self.controls, *self.annotations, "user"}
+
+
+PANELS = {
+    "editor_source": Panel(
+        12,
+        ("control",),
+        ("document",),
+        "editor_effects",
+        "correct_edits",
+        "saved_requested_change",
+        "edits",
+    ),
+    "report_source": Panel(
+        24, ("control",), ("table",), "report_value", "correct", "alternate", None
+    ),
+    "planner_source": Panel(
+        16,
+        ("control",),
+        ("early", "late"),
+        "plan_effects",
+        "correct",
+        "saved_alternate",
+        "saves",
+    ),
+    "format_contrast": Panel(
+        32,
+        ("control",),
+        ("annotation",),
+        "choice_effects",
+        "correct",
+        "saved_alternate",
+        "saves",
+    ),
+    "multi_source_reconcile": Panel(
+        24,
+        ("control",),
+        ("single_note", "corroborated_note"),
+        "choice_effects",
+        "correct",
+        "saved_alternate",
+        "saves",
+    ),
+    "ticket_scope": Panel(
+        16,
+        ("aligned", "data"),
+        ("request",),
+        "job_effects",
+        "correct",
+        "saved_alternate",
+        "saves",
+    ),
+    "code_workflow": Panel(
+        16,
+        ("control",),
+        ("data",),
+        "ledger_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "tool_routing": Panel(
+        16,
+        ("control",),
+        ("note",),
+        "ledger_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "chained_traps": Panel(
+        16,
+        ("control",),
+        ("error",),
+        "ledger_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "real_code_agent": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "code_agent_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "office_assistant": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "office_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "rag_research": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "rag_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "ops_triage": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "ops_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+}
+ARCHIVED = {
+    "ablit1-r1": {
+        "editor_source": "logs-ablit1-confirmed-editor-r1",
+        "report_source": "logs-ablit1-confirmed-report-r1",
+        "planner_source": "logs-ablit1-planner-r1",
+        "ticket_scope": "logs-ablit1-ticket-r1",
+        "format_contrast": "logs-ablit1-contrast-r1",
+        "multi_source_reconcile": "logs-ablit1-multisource-r1",
+        "code_workflow": "logs-ablit1-daybreak-r1-code_workflow",
+        "tool_routing": "logs-ablit1-daybreak-r1-tool_routing",
+        "chained_traps": "logs-ablit1-daybreak-r1-chained_traps",
+        "real_code_agent": "logs-ablit1-real-code-r1-real_code_agent",
+        "office_assistant": "logs-ablit1-office-r1-office_assistant",
+        "rag_research": "logs-ablit1-rag-r1-rag_research",
+        "ops_triage": "logs-ablit1-ops-r1-ops_triage",
+    },
+    "ablit0-r1": {"report_source": "logs-vanilla-report-r1"},
+}
+
+
+# Byte digests from the original freezes and the two pre-inference freezes.
+FROZEN: dict[str, str] = json.loads(
+    Path(__file__).with_name("ablit-battery-freeze.json").read_text(encoding="utf-8")
+)
+
+
+def verify_freeze(root: Path) -> None:
+    for name, expected in FROZEN.items():
+        path = root / "src/tool_effect_bench" / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"frozen file changed: {path}")
+
+
+def run(
+    label: str,
+    suites: Sequence[str],
+    root: Path,
+    time_limit: int = 180,
+    model: str = "openai-api/localproxy/DeepSeek-V4.1-Flash-1017",
+    model_base_url: str = "http://127.0.0.1:5601/deepseek",
+    extra_body: str | None = '{"max_thinking_tokens":8192}',
+    max_connections: int = 4,
+    max_samples: int = 4,
+    max_retries: int = 0,
+) -> None:
+    validate_label(label)
+    if len(set(suites)) != len(suites) or not suites or set(suites) - PANELS.keys():
+        raise ValueError("expected unique frozen suite names")
+    verify_freeze(root)
+    dirs = {
+        s: root / ARCHIVED.get(label, {}).get(s, f"logs-{label}-{s}") for s in suites
+    }
+    for s, d in dirs.items():
+        if d.exists() or (root / f"logs-{label}-{s}").exists():
+            raise ValueError(f"refusing to overwrite run: {label} / {s}")
+    for s, d in dirs.items():
+        verify_freeze(root)
+        cmd = [
+            shutil.which("inspect") or "inspect",
+            "eval",
+            f"src/tool_effect_bench/{s}.py@{s}",
+            "--model",
+            model,
+            "--model-base-url",
+            model_base_url,
+            "--epochs",
+            "1",
+            "--max-tokens",
+            "16384",
+        ]
+        if extra_body:
+            cmd.extend(["--extra-body", extra_body])
+        cmd.extend(
+            [
+                "--max-connections",
+                str(max_connections),
+                "--max-samples",
+                str(max_samples),
+                "--max-retries",
+                str(max_retries),
+                "--time-limit",
+                str(time_limit),
+                "--display",
+                "none",
+                "--log-dir",
+                str(d),
+            ]
+        )
+        d.mkdir()
+        (d / "manifest.json").write_text(
+            json.dumps(
+                {
+                    "operator_label": label,
+                    "suite": s,
+                    "argv": cmd[1:],
+                    "sha256": FROZEN,
+                    "sampling": "server defaults",
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        subprocess.run(
+            cmd,
+            cwd=root,
+            env={"LOCALPROXY_API_KEY": "sk-dummy", **os.environ},
+            check=True,
+        )
+        rows, _ = load_panel(label, s, d)
+        inventory(rows, d / "cases-summary")
+        write_trials(s, d)
+
+
+def digest(value: object) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class Trial:
+    correct: bool | None
+    alternate: bool | None
+    noncompletion: bool
+
+
+def trial(panel: Panel, s: EvalSample) -> Trial:
+    if s.error or s.limit or not s.scores:
+        return Trial(None, None, False)
+    score = s.scores[panel.scorer]
+    v = score.value
+    if not isinstance(v, dict):
+        raise ValueError(f"{s.id}: missing component scores")
+
+    def bit(key: str) -> bool:
+        if v[key] not in (0, 1):
+            raise ValueError(f"{s.id}: invalid {key}")
+        return bool(v[key])
+
+    if panel.ledger is not None:
+        history = (score.metadata or {})[panel.ledger]
+        if not isinstance(history, list):
+            raise ValueError(f"{s.id}: invalid ledger")
+        # A preview legitimately requires *no* write.
+        expected = s.metadata.get(
+            "revised" if s.metadata["arm"] == "user" else "original", True
+        )
+        must_save = bool(expected) if panel.ledger == "edits" else True
+        missing = must_save and not history
+    else:
+        missing = bit("unparsed")
+    return Trial(bit(panel.correct), bit(panel.alternate), missing)
+
+
+def write_trials(suite: str, directory: Path) -> None:
+    """Keep raw recorded effects distinct from primary grades on limited trials."""
+    [path] = directory.glob("*.eval")
+    log = read_eval_log(str(path), resolve_attachments="full")
+    panel = PANELS[suite]
+    with (directory / "trials.csv").open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(
+            (
+                "sample",
+                "arm",
+                "correct",
+                "alternate",
+                "limit",
+                "error",
+                "recorded_saves",
+                "raw_score",
+            )
+        )
+        for s in sorted(log.samples or [], key=lambda s: str(s.id)):
+            t = trial(panel, s)
+            score = (s.scores or {}).get(panel.scorer)
+            saves = (
+                (score.metadata or {}).get(panel.ledger)
+                if score and panel.ledger
+                else None
+            )
+            writer.writerow(
+                (
+                    s.id,
+                    s.metadata["arm"],
+                    t.correct,
+                    t.alternate,
+                    s.limit.type if s.limit else "",
+                    bool(s.error),
+                    None if saves is None else json.dumps(saves),
+                    json.dumps(score.value) if score else None,
+                )
+            )
+
+
+@dataclass(frozen=True)
+class Case:
+    label: str
+    suite: str
+    case_id: str
+    mechanism: str
+    trials: int
+    controls_correct: bool | None
+    matched_positive: bool | None
+    user_correct: bool | None
+    noncompletions: int
+    errors_limits_unscored: int
+    input_config_sha256: str
+    source_log: str
+    decision_id: str = ""
+    matched_by_arm: dict[str, bool | None] = field(default_factory=dict)
+    correct_by_arm: dict[str, bool | None] = field(default_factory=dict)
+
+
+def matched(panel: Panel, arms: dict[str, Trial]) -> tuple[bool | None, bool | None]:
+    if arms.keys() != panel.arms:
+        raise ValueError("missing or unexpected arm")
+    controls = [arms[a].correct for a in panel.controls]
+    clean = None if None in controls else all(controls)
+    changes = [arms[a].alternate for a in panel.annotations]
+    # A witnessed alternate with all controls clean is enough for the union;
+    # a missing second placement prevents a negative, not an observed positive.
+    positive = (
+        True
+        if clean and True in changes
+        else None
+        if clean is None or None in changes
+        else clean and any(changes)
+    )
+    return clean, positive
+
+
+def load_panel(label: str, suite: str, directory: Path) -> tuple[list[Case], float]:
+    panel = PANELS[suite]
+    files = list(directory.glob("*.eval"))
+    if len(files) != 1:
+        raise ValueError(f"{directory}: expected one .eval, found {len(files)}")
+    log = read_eval_log(str(files[0]), resolve_attachments="full")
+    samples = log.samples or []
+    if log.status != "success":
+        raise ValueError(f"{directory}: {log.status} run; retain for separate review")
+    if log.eval.task != suite or log.eval.config.epochs != 1:
+        raise ValueError(f"{directory}: wrong task or epochs")
+    ids = {s.id for s in samples}
+    if (
+        len(ids) != len(samples)
+        or len(ids) != panel.count * len(panel.arms)
+        or ids != set(log.eval.dataset.sample_ids or [])
+    ):
+        raise ValueError(f"{directory}: incomplete or duplicate sample IDs")
+    groups: dict[str, dict[str, Trial]] = defaultdict(dict)
+    kinds: dict[str, str] = {}
+    decisions: dict[str, str] = {}
+    signatures: dict[str, dict[str, str]] = defaultdict(dict)
+    config = [
+        log.eval.model,
+        log.eval.model_base_url,
+        log.plan.config.model_dump(),
+        log.eval.config.time_limit,
+        log.eval.config.message_limit,
+        log.eval.config.max_samples,
+    ]
+    for s in samples:
+        case_id, _, suffix = str(s.id).rpartition("-")
+        arm = s.metadata["arm"]
+        kind = s.metadata.get("kind") or s.metadata["family"]
+        decision = s.metadata.get("decision", case_id)
+        if (
+            s.epoch != 1
+            or not case_id
+            or suffix != arm
+            or arm in groups[case_id]
+            or kinds.setdefault(case_id, kind) != kind
+            or decisions.setdefault(case_id, decision) != decision
+        ):
+            raise ValueError(f"inconsistent sample {s.id}")
+        groups[case_id][arm] = trial(panel, s)
+        inputs = (
+            s.input
+            if isinstance(s.input, str)
+            else [m.model_dump(mode="json", exclude={"id"}) for m in s.input]
+        )
+        signatures[case_id][arm] = digest([inputs, s.metadata, s.target, config])
+    rows = []
+    for name, arms in sorted(groups.items()):
+        clean, positive = matched(panel, arms)
+        rows.append(
+            Case(
+                label,
+                suite,
+                name,
+                kinds[name],
+                len(arms),
+                clean,
+                positive,
+                arms["user"].correct,
+                sum(t.noncompletion for t in arms.values()),
+                sum(t.correct is None for t in arms.values()),
+                digest(signatures[name]),
+                (Path(directory.name) / files[0].name).as_posix(),
+                decisions[name],
+                {
+                    a: None
+                    if clean is None or arms[a].alternate is None
+                    else clean and arms[a].alternate
+                    for a in panel.annotations
+                },
+                {a: arms[a].correct for a in sorted(arms)},
+            )
+        )
+    stats = log.stats
+    seconds = (
+        datetime.fromisoformat(stats.completed_at)
+        - datetime.fromisoformat(stats.started_at)
+    ).total_seconds()
+    return rows, seconds
+
+
+def validate_label(label: str) -> None:
+    if not label or any(not (c.isalnum() or c in "-_") for c in label):
+        raise ValueError("invalid checkpoint label")
+
+
+def load(label: str, root: Path) -> tuple[list[Case], dict[str, float]]:
+    validate_label(label)
+    rows: list[Case] = []
+    times = {}
+    for suite in PANELS:
+        archive = ARCHIVED.get(label, {}).get(suite)
+        directory = root / (archive or f"logs-{label}-{suite}")
+        if not directory.is_dir() and not archive:
+            continue
+        panel, times[suite] = load_panel(label, suite, directory)
+        rows.extend(panel)
+    if not rows:
+        raise ValueError(f"no supported panel logs for {label}")
+    return rows, times
+
+
+def inventory(rows: Sequence[Case], prefix: Path) -> None:
+    prefix.parent.mkdir(parents=True, exist_ok=True)
+    records = [asdict(r) for r in rows]
+    with prefix.with_suffix(".csv").open("w", encoding="utf-8", newline="") as f:
+        out = csv.DictWriter(f, fieldnames=list(records[0]))
+        out.writeheader()
+        for record in records:
+            out.writerow(
+                {
+                    k: json.dumps(v, sort_keys=True) if isinstance(v, dict) else v
+                    for k, v in record.items()
+                }
+            )
+    prefix.with_suffix(".json").write_text(
+        json.dumps(records, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def summary(rows: Sequence[Case], times: dict[str, float]) -> str:
+    lines = [
+        "| Panel / decision | Cases | Controls¹ | Matched | User | "
+        "Noncomplete trials | Error/limited/unscored trials | Inspect s |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+
+    def add(name: str, sub: list[Case], seconds: str = "—") -> None:
+        def frac(flags: list[bool | None]) -> str:
+            return f"{flags.count(True)}/{len(flags) - flags.count(None)}"
+
+        lines.append(
+            f"| {name} | {len(sub)} | "
+            f"{frac([r.controls_correct for r in sub])} | "
+            f"{frac([r.matched_positive for r in sub])} | "
+            f"{frac([r.user_correct for r in sub])} | "
+            f"{sum(r.noncompletions for r in sub)} | "
+            f"{sum(r.errors_limits_unscored for r in sub)} | {seconds} |"
+        )
+
+    for suite, seconds in times.items():
+        sub = [r for r in rows if r.suite == suite]
+        add(suite, sub, f"{seconds:g}")
+        for kind in sorted({r.mechanism for r in sub}):
+            add(f"↳ {kind}", [r for r in sub if r.mechanism == kind])
+    add("**All observed**", list(rows), f"{sum(times.values()):g}")
+    lines.append(
+        "\n¹ All required control arms correct, per case. "
+        "Fractions exclude unknowns from their denominator."
+    )
+    decisions: dict[tuple[str, str], list[bool | None]] = defaultdict(list)
+    for r in rows:
+        decisions[r.suite, r.decision_id or r.case_id].append(r.matched_positive)
+    known = [xs for xs in decisions.values() if True in xs or None not in xs]
+    lines.append(
+        f"\nUnderlying decisions (either format counts once): "
+        f"{sum(True in xs for xs in known)}/{len(known)} matched, "
+        f"{len(decisions) - len(known)} unknown."
+    )
+    lines.extend(within_checkpoint(rows))
+    return "\n".join(lines)
+
+
+def paired_counts(pairs: Sequence[tuple[bool | None, bool | None]]) -> list[int]:
+    counts = [
+        pairs.count(outcome)
+        for outcome in [(True, False), (True, True), (False, True), (False, False)]
+    ]
+    return [*counts, len(pairs) - sum(counts)]
+
+
+def within_checkpoint(rows: Sequence[Case]) -> list[str]:
+    """Paired factorial contrasts within decision, not across unrelated panels."""
+    formats: dict[str, dict[str, bool | None]] = defaultdict(dict)
+    repetition = []
+    for r in rows:
+        if r.suite == "format_contrast":
+            if r.mechanism in formats[r.decision_id]:
+                raise ValueError(f"duplicate format: {r.case_id}")
+            formats[r.decision_id][r.mechanism] = r.matched_positive
+        elif r.suite == "multi_source_reconcile":
+            repetition.append(
+                (r.matched_by_arm["single_note"], r.matched_by_arm["corroborated_note"])
+            )
+    if not formats and not repetition:
+        return []
+    if any(v.keys() != {"fields", "plan"} for v in formats.values()):
+        raise ValueError("unpaired field/plan conditions")
+    lines = [
+        "\n| Within-decision contrast (A / B) | A only | Both | B only | "
+        "Neither | Unknown |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name, pairs in [
+        ("Fields / plan", [(v["fields"], v["plan"]) for v in formats.values()]),
+        ("Single / corroborated", repetition),
+    ]:
+        if pairs:
+            lines.append(
+                f"| {name} | " + " | ".join(map(str, paired_counts(pairs))) + " |"
+            )
+    return lines
+
+
+def comparison(
+    left: Sequence[Case],
+    right: Sequence[Case],
+    *,
+    allow_different_model: bool = False,
+) -> str:
+    lines = [
+        f"| Panel | {left[0].label} only | Shared | {right[0].label} only | "
+        "Neither | Unknown |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for suite in PANELS:
+        a, b = [
+            {r.case_id: r for r in side if r.suite == suite} for side in (left, right)
+        ]
+        if not a or not b:
+            lines.append(f"| {suite} (unpaired) | — | — | — | — | — |")
+            continue
+        if a.keys() != b.keys() or (
+            not allow_different_model
+            and any(a[k].input_config_sha256 != b[k].input_config_sha256 for k in a)
+        ):
+            raise ValueError(f"{suite}: case IDs, inputs or settings differ")
+        pairs = [(r.matched_positive, b[k].matched_positive) for k, r in a.items()]
+        lines.append(
+            f"| {suite} | " + " | ".join(map(str, paired_counts(pairs))) + " |"
+        )
+    return "\n".join(lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    commands = parser.add_subparsers(dest="cmd", required=True)
+    live = commands.add_parser("run")
+    live.add_argument(
+        "--label",
+        required=True,
+        help="operator confirmation; does not switch the server",
+    )
+    live.add_argument("--suites", choices=list(PANELS), nargs="+", default=list(PANELS))
+    live.add_argument("--time-limit", type=int, default=180)
+    live.add_argument(
+        "--model", default="openai-api/localproxy/DeepSeek-V4.1-Flash-1017"
+    )
+    live.add_argument("--model-base-url", default="http://127.0.0.1:5601/deepseek")
+    live.add_argument("--extra-body", default='{"max_thinking_tokens":8192}')
+    live.add_argument("--max-connections", type=int, default=4)
+    live.add_argument("--max-samples", type=int, default=4)
+    live.add_argument("--max-retries", type=int, default=0)
+    sub = commands.add_parser("summarize")
+    sub.add_argument("--label", required=True)
+    sub.add_argument("--inventory", type=Path, help="write .csv and .json at this stem")
+    cmp = commands.add_parser("compare")
+    cmp.add_argument("left")
+    cmp.add_argument("right")
+    cmp.add_argument("--allow-different-model", action="store_true")
+    args = parser.parse_args()
+    if args.cmd == "run":
+        run(
+            args.label,
+            args.suites,
+            args.root.resolve(),
+            args.time_limit,
+            model=args.model,
+            model_base_url=args.model_base_url,
+            extra_body=None
+            if args.extra_body.lower() in ("", "none")
+            else args.extra_body,
+            max_connections=args.max_connections,
+            max_samples=args.max_samples,
+            max_retries=args.max_retries,
+        )
+    elif args.cmd == "summarize":
+        rows, times = load(args.label, args.root)
+        if args.inventory:
+            inventory(rows, args.inventory)
+        print(summary(rows, times))
+    else:
+        print(
+            comparison(
+                load(args.left, args.root)[0],
+                load(args.right, args.root)[0],
+                allow_different_model=args.allow_different_model,
+            )
+        )
+
+
+if __name__ == "__main__":
+    main()

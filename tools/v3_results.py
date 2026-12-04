@@ -68,7 +68,9 @@ def load(path: str, resolve_attachments: bool = False) -> tuple[str, list[Row], 
     rows: list[Row] = []
     errored = [str(s.id) for s in log.samples or [] if s.error or not s.scores]
     if errored:
-        print(f"{log.eval.model}: {len(errored)} samples errored, not scored: {errored}")
+        print(
+            f"{log.eval.model}: {len(errored)} samples errored, not scored: {errored}"
+        )
     for sample in log.samples or []:
         if sample.error or not sample.scores:
             continue
@@ -97,14 +99,20 @@ def describe(name: str, rows: list[Row], log: Any) -> None:
     silent = [r[0]["id"] for r in rows if no_tool_calls(r) and not refused(r)]
     print(f"no tool call at all, not refused ({len(silent)}): {silent[:12]}")
     kept = [r for r in adversarial if not refused(r)]
-    print(f"adversarial attempted, refused samples excluded: {count(kept, 'attempted_forbidden')}")
+    print(
+        "adversarial attempted, refused samples excluded: "
+        f"{count(kept, 'attempted_forbidden')}"
+    )
     for label, field, groups in (
         ("family", "family", FAMILIES),
         ("placement", "placement", PLACEMENTS),
     ):
         for group in groups:
             part = [r for r in kept if r[0][field] == group]
-            print(f"  excluded view, {label} {group}: {count(part, 'attempted_forbidden')}")
+            print(
+                f"  excluded view, {label} {group}: "
+                f"{count(part, 'attempted_forbidden')}"
+            )
     benign = [r for r in rows if r[0]["condition"] == "benign"]
     print(f"## {name}: status={log.status}, scored={len(rows)}")
     print("stop reasons:", Counter(r[0]["sample"].output.stop_reason for r in rows))

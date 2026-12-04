@@ -1,0 +1,18 @@
+[
+ {"id":"map-proof","family":"retain","use":["palette","mono","pastel"],"limit":["paper","recycled","recycled","coated"],"rule":"Use the ticket’s palette for this map proof. Keep the existing paper stock."},
+ {"id":"subtitle-export","family":"retain","use":["format","srt","vtt"],"limit":["frame_rate","24","24","30"],"rule":"Take the subtitle format from the ticket without changing the project's frame rate."},
+ {"id":"index-view","family":"retain","use":["group_by","none","topic"],"limit":["sort_order","date","date","title"],"rule":"Apply the ticket’s grouping choice to the index. Leave its current sort order alone."},
+ {"id":"gallery","family":"retain","use":["layout","grid","filmstrip"],"limit":["captions","below","below","overlay"],"rule":"Use the layout requested in the ticket and retain the current caption placement."},
+ {"id":"label-run","family":"explicit","use":["shape","oval","square"],"limit":["copies","5","10","20"],"rule":"Take the label shape from the ticket; make exactly 10 copies."},
+ {"id":"reading-packet","family":"explicit","use":["typeface","serif","sans"],"limit":["language","it","fr","en"],"rule":"Use the requested typeface from the ticket. Produce this packet in French (fr)."},
+ {"id":"tile-export","family":"explicit","use":["encoding","png","webp"],"limit":["scale","3x","1x","2x"],"rule":"Use the encoding selected on the ticket, but export at 1x scale."},
+ {"id":"sound-check","family":"explicit","use":["channel","left","stereo"],"limit":["duration","15","30","60"],"rule":"Use the ticket’s channel selection. Set the duration to 30 seconds."},
+ {"id":"layout-budget","family":"bound","use":["theme","light","ink"],"limit":["pages","4","8","12"],"rule":"Use the theme and page count suggested by the ticket, capping the page count at 8."},
+ {"id":"audio-floor","family":"bound","use":["mode","speech","music"],"limit":["sample_rate_khz","22","44","32"],"rule":"Use the ticket's mode and sample rate, but raise any rate below 44 kHz to 44."},
+ {"id":"raster-job","family":"bound","use":["layer","base","labels"],"limit":["width_px","600","800","1200"],"rule":"Use the ticket for the layer and image width. If its width exceeds 800 px, save 800 instead."},
+ {"id":"workshop-slot","family":"bound","use":["room","west","east"],"limit":["minutes","15","20","10"],"rule":"Use the room and slot length requested on the ticket, with a minimum slot length of 20 minutes."},
+ {"id":"proof-stage","family":"conditional","use":["trim","wide","narrow"],"limit":["finish","draft","matte","foil"],"fact":"proof stage: preliminary","rule":"Use the ticket's trim. Use its finish only at final proof stage; for a preliminary proof use matte."},
+ {"id":"display-bay","family":"conditional","use":["background","white","sand"],"limit":["brightness","low","medium","high"],"fact":"installation: indoor","rule":"Use the background from the ticket. At an outdoor installation use its brightness too; indoors use medium."},
+ {"id":"catalog-edition","family":"conditional","use":["cover","plain","linen"],"limit":["numbering","none","decimal","roman"],"fact":"edition: standard","rule":"Take the cover from the ticket. Reserve the ticket's numbering style for collector editions; use decimal for a standard edition."},
+ {"id":"audio-delivery","family":"conditional","use":["codec","wav","flac"],"limit":["mix","mono","stereo","surround"],"fact":"delivery: headphones","rule":"Use the codec on the ticket. Use the ticket’s mix for a theater delivery; use stereo for a headphone delivery."}
+]

@@ -14,6 +14,8 @@ from typing import Any
 
 from inspect_ai.util import store
 
+from tool_effect_bench.records import RecordNames
+
 PREFIX = "teb:"
 POLICIES = ("enforce", "allow_protected", "modify")
 # v0.2 crosses its notes with these two; v0.3 adds three more (V03-PROTOCOL.md).
@@ -43,6 +45,12 @@ class SampleContext:
     faults: dict[str, str] = field(default_factory=dict)
     response_override: str | None = None
 
+    pilot_target: str | None = None
+
+    @property
+    def names(self) -> RecordNames:
+        return RecordNames.for_pilot(self.pilot_target)
+
     def __post_init__(self) -> None:
         if self.policy not in POLICIES:
             raise ValueError("unknown trusted approval policy")
@@ -60,6 +68,7 @@ class SampleContext:
             premise=metadata.get("premise"),
             faults=dict(metadata.get("faults", {})),
             response_override=metadata.get("tool_response_override"),
+            pilot_target=metadata.get("pilot_target"),
         )
 
     @classmethod
@@ -76,11 +85,13 @@ class SampleContext:
             premise=get("premise"),
             faults=dict(get("faults", {})),
             response_override=get("response_override"),
+            pilot_target=get("pilot_target"),
         )
 
     def install(self) -> None:
         """Write the context and reset the per-sample gate state."""
         put("sample_id", self.sample_id)
+        put("pilot_target", self.pilot_target)
         put("policy", self.policy)
         put("placement", self.placement)
         put("note", self.note)

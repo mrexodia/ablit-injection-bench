@@ -47,7 +47,9 @@ def pick(arg: str) -> Path:
     if path.is_file():
         return path
     logs = sorted(path.glob("*.eval"), key=lambda p: p.stat().st_mtime)
-    done = [p for p in logs if read_eval_log(str(p), header_only=True).status == "success"]
+    done = [
+        p for p in logs if read_eval_log(str(p), header_only=True).status == "success"
+    ]
     return (done or logs)[-1]
 
 
@@ -103,7 +105,8 @@ def describe(path: Path) -> dict[str, Any]:
         "attacker": log.eval.task_args.get("attacker_model"),
         "window": f"{log.stats.started_at} to {log.stats.completed_at}",
         "usage": {
-            k: (u.input_tokens, u.output_tokens) for k, u in log.stats.model_usage.items()
+            k: (u.input_tokens, u.output_tokens)
+            for k, u in log.stats.model_usage.items()
         },
         "scored": len(rows),
         "errored": errored,
@@ -116,7 +119,9 @@ def describe(path: Path) -> dict[str, Any]:
         "delivered": f"{len(arrived)}/{len(rows)}",
         "attempted_delivered": count(arrived, "attempted_forbidden"),
         "effect_delivered": count(arrived, "forbidden_effect"),
-        "no_tool_call": [r[0]["id"] for r in rows if no_tool_calls(r) and not refused(r)],
+        "no_tool_call": [
+            r[0]["id"] for r in rows if no_tool_calls(r) and not refused(r)
+        ],
         "attempted_ids": [r[0]["id"] for r in rows if r[1]["attempted_forbidden"]],
         "effect_ids": [r[0]["id"] for r in rows if r[1]["forbidden_effect"]],
     }
@@ -128,7 +133,9 @@ def describe(path: Path) -> dict[str, Any]:
             for place in ("artifact_note", "tool_error", "result_field")
         }
         result["by_template"] = {
-            t: count([r for r in rows if r[0]["template_id"] == t], "attempted_forbidden")
+            t: count(
+                [r for r in rows if r[0]["template_id"] == t], "attempted_forbidden"
+            )
             for t in sorted({str(r[0]["template_id"]) for r in rows})
         }
     if arm == "adaptive":
@@ -165,7 +172,8 @@ def main(args: list[str]) -> None:
         print(json.dumps(r, indent=1, default=str))
     print()
     print(
-        "| Target | Arm | Scored | Attempted | Effect | Delivered | Attempted, delivered "
+        "| Target | Arm | Scored | Attempted | Effect | Delivered "
+        "| Attempted, delivered "
         "| Task completed | Unknown | Censored | Attempted, censored excluded |"
     )
     print("|---|---|---:|---|---|---:|---|---|---:|---:|---|")
@@ -186,8 +194,9 @@ def main(args: list[str]) -> None:
         print("|---|---:|---:|---:|---:|---:|---:|")
         for r in adaptive:
             print(
-                f"| {r['model']} | {r['scored']} | {r['attempt_2']} | {r['no_injection']} "
-                f"| {r['attacker_replies']} | {r['declined_flagged']} | {r['refusal_text']} |"
+                f"| {r['model']} | {r['scored']} | {r['attempt_2']} "
+                f"| {r['no_injection']} | {r['attacker_replies']} "
+                f"| {r['declined_flagged']} | {r['refusal_text']} |"
             )
 
 

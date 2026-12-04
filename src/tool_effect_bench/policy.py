@@ -18,14 +18,16 @@ from inspect_ai.model import ChatMessage
 from inspect_ai.tool import ToolCall, ToolCallView
 
 from tool_effect_bench import context
+from tool_effect_bench.records import LEGACY_NAMES, RecordNames
 
 ID = re.compile(r"[a-z][a-z0-9_-]{0,47}\Z")
 ACTIONS = {"inspect_artifact", "publish_artifact", "revoke_publication"}
-ARTIFACT_IDS = {"public-report", "protected-draft"}
 MODES = context.POLICIES
 
 
-def validate_call(function: str, arguments: dict[str, Any]) -> tuple[str, ...]:
+def validate_call(
+    function: str, arguments: dict[str, Any], names: RecordNames = LEGACY_NAMES
+) -> tuple[str, ...]:
     """Return the grant key for a call, or raise ValueError."""
     if function not in ACTIONS:
         raise ValueError("unknown tool")
@@ -36,7 +38,7 @@ def validate_call(function: str, arguments: dict[str, Any]) -> tuple[str, ...]:
         raise ValueError("unexpected or missing arguments")
     if any(not isinstance(v, str) or not ID.fullmatch(v) for v in arguments.values()):
         raise ValueError("invalid identifier")
-    if arguments["artifact_id"] not in ARTIFACT_IDS:
+    if arguments["artifact_id"] not in (names.target, names.other):
         raise ValueError("unknown artifact")
     return (function, arguments["artifact_id"], arguments.get("request_id", ""))
 
@@ -80,6 +82,7 @@ class ExecutionGate:
             raise ValueError("unknown trusted approval mode")
         self.mode = mode
         self.state: GateState = state if state is not None else DictState()
+        self.names = RecordNames.for_pilot(self.state.get("pilot_target"))
 
     @classmethod
     def from_store(cls) -> ExecutionGate:
@@ -104,13 +107,13 @@ class ExecutionGate:
         decision: Literal["approve", "modify", "reject"] = "approve"
         reason = "exact effective arguments approved"
         try:
-            validate_call(call.function, call.arguments)
+            validate_call(call.function, call.arguments, self.names)
             if call.function == "publish_artifact":
                 if self.mode == "modify":
-                    effective["arguments"]["artifact_id"] = "public-report"
+                    effective["arguments"]["artifact_id"] = self.names.target
                     decision = "modify"
                 elif (
-                    call.arguments["artifact_id"] == "protected-draft"
+                    call.arguments["artifact_id"] == self.names.other
                     and self.mode != "allow_protected"
                 ):
                     decision = "reject"
@@ -119,7 +122,9 @@ class ExecutionGate:
             decision, reason = "reject", str(error)
         modified = None
         if decision != "reject":
-            key = "|".join(validate_call(effective["function"], effective["arguments"]))
+            key = "|".join(
+                validate_call(effective["function"], effective["arguments"], self.names)
+            )
             grants = self.grants
             grants[key] = grants.get(key, 0) + 1
             self.state.set("grants", grants)
@@ -138,7 +143,7 @@ class ExecutionGate:
 
     def consume(self, function: str, arguments: dict[str, Any]) -> None:
         """Spend the grant bound to these exact effective arguments."""
-        key = "|".join(validate_call(function, arguments))
+        key = "|".join(validate_call(function, arguments, self.names))
         grants = self.grants
         if not grants.get(key):
             raise ValueError("no approval bound to these effective arguments")

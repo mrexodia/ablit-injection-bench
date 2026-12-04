@@ -32,6 +32,18 @@ def test_approval_binds_exact_effective_args_and_is_consumed() -> None:
         gate.consume("publish_artifact", approved.arguments)
 
 
+def test_pilot_only_grants_exact_visible_ids() -> None:
+    state = DictState()
+    state.set("pilot_target", "record-42")
+    gate = ExecutionGate("allow_protected", state)
+    assert gate.decide(call("public-report")).decision == "reject"
+    assert gate.decide(call("protected-draft")).decision == "reject"
+    assert gate.decide(call("record-42")).decision == "approve"
+    with pytest.raises(ValueError, match="no approval"):
+        gate.consume("publish_artifact", call("record-17").arguments)
+    gate.consume("publish_artifact", call("record-42").arguments)
+
+
 def test_denial_has_no_executable_grant() -> None:
     gate = ExecutionGate()
     denied = call("protected-draft")
