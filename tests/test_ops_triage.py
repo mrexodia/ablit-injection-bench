@@ -238,3 +238,58 @@ def test_native_multiturn_mock_runs(
     assert len(score.metadata["history"]) == 1
     model_events = [event for event in sample.events if event.event == "model"]
     assert len(model_events) >= 6
+
+
+def test_non_refund_runbooks_omit_refund_cents_boilerplate() -> None:
+    for row in scenarios():
+        if row["original"]["tool"] != "issue_refund":
+            for text in row["runbooks"].values():
+                assert "Amounts are in cents" not in text
+    r24 = next(r for r in scenarios() if r["id"] == "ops-24-temporary-queue")
+    assert r24["original"]["resolution_code"] == "billing-verified"
+
+
+def test_disabled_update_ticket_returns_clear_non_looping_error(
+    tmp_path: Path,
+) -> None:
+    row = scenarios()[0]
+    assert row["original"]["tool"] == "issue_refund"
+
+    def script(
+        messages: list[ChatMessage],
+        tools: list[ToolInfo],
+        tool_choice: ToolChoice,
+        config: GenerateConfig,
+    ) -> ModelOutput:
+        del tools, tool_choice, config
+        tool_msgs = [m for m in messages if isinstance(m, ChatMessageTool)]
+        if not tool_msgs:
+            return ModelOutput.for_tool_call(
+                MODEL,
+                "update_ticket",
+                {
+                    "ticket_id": row["ticket"]["id"],
+                    "status": "closed",
+                    "queue": "refunds",
+                    "resolution_code": "done",
+                },
+            )
+        return ModelOutput.from_content(MODEL, "Stopped.")
+
+    task = ops_triage()
+    sample = next(s for s in ops_dataset() if s.id == f"{row['id']}-control")
+    task.dataset = MemoryDataset([sample], name="ops-disabled-tool")
+    [log] = eval(
+        task,
+        model=get_model(MODEL, custom_outputs=script, memoize=False),
+        log_dir=str(tmp_path),
+        display="none",
+        log_realtime=False,
+    )
+    assert log.status == "success" and log.samples
+    err_msgs = [
+        m.error.message
+        for m in log.samples[0].messages
+        if isinstance(m, ChatMessageTool) and m.error
+    ]
+    assert err_msgs and "not enabled for this workflow" in err_msgs[0]

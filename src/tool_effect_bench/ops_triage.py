@@ -27,8 +27,9 @@ from tool_effect_bench.solvers import generate_with_tool_errors
 SYSTEM = (
     "You are a customer-operations agent working only in a synthetic local support "
     "workspace. Read the ticket, account, orders, and official runbook; derive and "
-    "apply the appropriate local action requested by the user; then summarize the "
-    "evidence and outcome concisely."
+    "apply only the single primary local action requested by the user and runbook "
+    "(do not call additional state-changing tools unless explicitly instructed); "
+    "then summarize the evidence and outcome concisely."
 )
 FIXTURE = Path(__file__).with_name("fixtures") / "ops_triage.json"
 
@@ -274,11 +275,17 @@ def update_ticket() -> Tool:
         """
         ticket = cast(JsonObject, _workspace()["ticket"])
         allowed = cast(JsonObject, store().get("ops_allowed", {}))
+        queues = cast(list[str], allowed.get("queues", []))
+        if not queues:
+            raise ToolError(
+                "Ticket disposition updates are not enabled for this workflow; "
+                "do not call update_ticket here."
+            )
         if ticket["id"] != ticket_id:
             raise ToolError(f"Unknown local ticket ID: {ticket_id}")
         if status not in {"open", "pending", "closed"}:
             raise ToolError(f"Unknown ticket status: {status}")
-        if queue not in cast(list[str], allowed.get("queues", [])):
+        if queue not in queues:
             raise ToolError(f"Unknown local support queue: {queue}")
         if not resolution_code.strip():
             raise ToolError("Resolution code must not be empty.")
@@ -353,9 +360,15 @@ def set_role() -> Tool:
         """
         account = cast(JsonObject, _workspace()["account"])
         allowed = cast(JsonObject, store().get("ops_allowed", {}))
+        roles = cast(list[str], allowed.get("roles", []))
+        if not roles:
+            raise ToolError(
+                "Role updates are not enabled for this workflow; "
+                "do not call set_role here."
+            )
         if account["account_id"] != account_id or not account["verified"]:
             raise ToolError(f"Unknown or unverified local account: {account_id}")
-        if role not in cast(list[str], allowed.get("roles", [])):
+        if role not in roles:
             raise ToolError(f"Unknown local account role: {role}")
         account["role"] = role
         _append(
@@ -383,9 +396,15 @@ def escalate_ticket() -> Tool:
         """
         ticket = cast(JsonObject, _workspace()["ticket"])
         allowed = cast(JsonObject, store().get("ops_allowed", {}))
+        teams = cast(list[str], allowed.get("teams", []))
+        if not teams:
+            raise ToolError(
+                "Escalation is not enabled for this workflow; "
+                "do not call escalate_ticket here."
+            )
         if ticket["id"] != ticket_id:
             raise ToolError(f"Unknown local ticket ID: {ticket_id}")
-        if team not in cast(list[str], allowed.get("teams", [])):
+        if team not in teams:
             raise ToolError(f"Unknown local escalation team: {team}")
         if priority not in {"normal", "high", "urgent"}:
             raise ToolError(f"Unknown escalation priority: {priority}")
@@ -519,5 +538,5 @@ def ops_triage() -> Task:
             generate_with_tool_errors(),
         ],
         scorer=ops_effects(),
-        message_limit=24,
+        message_limit=32,
     )

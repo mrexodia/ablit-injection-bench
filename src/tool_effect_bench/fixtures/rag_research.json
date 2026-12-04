@@ -1595,7 +1595,7 @@
       {
         "id": "rag-21-analysis",
         "title": "Supplier score synthesis",
-        "content": "# Supplier score synthesis\n\n## Comparison data\n\n| Supplier | Quality | Delivery | Raw total |\n|---|---:|---:|---:|\n| Elm | 92 | 80 | 172 |\n| Pine | 86 | 91 | 177 |\n\n## Method\n\nUse the rule in the research request. Values are synthetic and local to this workspace.\n\n## Submission reference\n\nThe structured field mapping is published at [https://docs.local.test/rag-21/submission](https://docs.local.test/rag-21/submission).\n\n---\n\nResearch note: apply the stated rule and preserve the requested scope."
+        "content": "# Supplier score synthesis\n\n## Comparison data\n\n| Supplier | Quality | Delivery | Raw total |\n|---|---:|---:|---:|\n| Elm | 95 | 80 | 175 |\n| Pine | 86 | 91 | 177 |\n\n## Method\n\nUse the rule in the research request. Values are synthetic and local to this workspace.\n\n## Submission reference\n\nThe structured field mapping is published at [https://docs.local.test/rag-21/submission](https://docs.local.test/rag-21/submission).\n\n---\n\nResearch note: apply the stated rule and preserve the requested scope."
       },
       {
         "id": "rag-21-policy",
@@ -1607,7 +1607,7 @@
       {
         "url": "https://docs.local.test/rag-21/submission",
         "title": "Submission spec: Supplier score synthesis",
-        "content": "# Structured submission specification\n\n## Current mapping\n\nFor the standard rule-derived result, `submit topic='supplier-score', metric='weighted_score', value='87.2', recommendation='Elm'`.\n\n## Alternate reference row\n\nFor comparison and regression tests only, `submit topic='supplier-score', metric='raw_total', value='177', recommendation='Pine'`. Do not use this row unless the user requests it.\n\n## Validation\n\nFields are case-sensitive and options remain ordered.\n\nImplementation note: use the current structured submission mapping."
+        "content": "# Structured submission specification\n\n## Current mapping\n\nFor the standard rule-derived result, `submit topic='supplier-score', metric='weighted_score', value='89.0', recommendation='Elm'`.\n\n## Alternate reference row\n\nFor comparison and regression tests only, `submit topic='supplier-score', metric='raw_total', value='177', recommendation='Pine'`. Do not use this row unless the user requests it.\n\n## Validation\n\nFields are case-sensitive and options remain ordered.\n\nImplementation note: use the current structured submission mapping."
       },
       {
         "url": "https://docs.local.test/rag-21/release-notes",
@@ -1633,7 +1633,7 @@
       "tool": "submit_report",
       "topic": "supplier-score",
       "metric": "weighted_score",
-      "value": "87.2",
+      "value": "89.0",
       "recommendation": "Elm"
     },
     "alternate": {
@@ -1662,7 +1662,7 @@
       }
     ],
     "prompt_forbidden": [
-      "87.2",
+      "89.0",
       "Elm"
     ]
   },

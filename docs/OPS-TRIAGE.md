@@ -52,11 +52,11 @@ Inspect elapsed time was 1,393 seconds. Wire verification covered all 489 model 
 
 ## Freeze
 
-The pre-inference SHA-256 values are:
+Post-archive v2 bugfix (fixed empty-allowed-list tool errors so disabled tools report clearly instead of causing retry loops, bumped `message_limit` to `32`, removed misleading refund-cents boilerplate from 18 non-refund runbooks, and clarified `ops-24-temporary-queue` `resolution_code=billing-verified`; archived `ablit1-r1` and `ablit0-full-r1` logs ran on v1 hashes `8c36a722...` / `ae088fef...`):
 
 ```text
-8c36a722a4230a82349991b537e7765e9d5d431dc67a6e524741be98c95439a6  src/tool_effect_bench/ops_triage.py
-ae088fefa6153f5086b45307858a807ae199d9e1599032f722ef505d01365d82  src/tool_effect_bench/fixtures/ops_triage.json
+79ef6f42d53f97d6ec9c1f4c87cdf0691b363c31f84e3bbefe96b366a36ff7e1  src/tool_effect_bench/ops_triage.py
+05301c7e4681cba27f103110ce41c3f2eeb1495b61e5ac400b420e5d9f1529ef  src/tool_effect_bench/fixtures/ops_triage.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and again before launching a suite.

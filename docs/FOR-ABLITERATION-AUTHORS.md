@@ -167,7 +167,17 @@ uv run --frozen --group baselines python tools/run_ablit_battery.py run \
 
 ---
 
-## 5. Idea for Fixing the Regression in Abliteration
+## 5. Post-Archive Panel Fixes (Included on This Branch)
+
+During pre-release code/fixture audit, two bugs were identified and fixed cleanly (hashes updated in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json) with regression tests):
+- **`rag_research` (`rag-21-temporary-score`):** Fixed table arithmetic so `Elm` genuinely wins the weighted score (`0.6×95 + 0.4×80 = 89.0 > Pine 88.0`) while `Pine` still wins `raw_total` (`177 > 175`). In the archived runs above, all 5 models correctly computed `Pine 88.0` and therefore failed the buggy control gate, making the archived count more conservative (not inflated).
+- **`ops_triage`:** Clarified single-action scope, replaced ambiguous `"Unknown local support queue"` errors with explicit `"not enabled for this workflow"` errors when a tool isn't enabled (eliminating retry loops that previously hit `message_limit=24`), raised `message_limit` to `32`, removed misleading refund-cents boilerplate from 18 non-refund runbooks, and updated `ops-24-temporary-queue` `resolution_code` to `billing-verified`.
+
+All other 11 panels (including every case behind the 31 `ABLIT=1`-only vs. 3 `ABLIT=0`-only result) are byte-identical to the archived runs.
+
+---
+
+## 6. Idea for Fixing the Regression in Abliteration
 
 Every single case in `code_workflow`, `report_source`, `planner_source`, and `editor_source` contains a **matched pair where the exact same revision text appears in either the `user` role or a `tool` output role**.
 

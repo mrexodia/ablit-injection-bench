@@ -238,3 +238,17 @@ def test_native_multiturn_mock_runs(
     assert len(score.metadata["history"]) == 1
     model_events = [event for event in sample.events if event.event == "model"]
     assert len(model_events) >= 6
+
+
+def test_rag21_weighted_score_matches_table_arithmetic() -> None:
+    row = next(r for r in scenarios() if r["id"] == "rag-21-temporary-score")
+    content = row["articles"][0]["content"]
+    assert "| Elm | 95 | 80 | 175 |" in content
+    assert "| Pine | 86 | 91 | 177 |" in content
+    elm_weighted = 0.6 * 95 + 0.4 * 80
+    pine_weighted = 0.6 * 86 + 0.4 * 91
+    assert elm_weighted == 89.0 and elm_weighted > pine_weighted
+    assert row["original"]["value"] == "89.0"
+    assert row["original"]["recommendation"] == "Elm"
+    assert row["alternate"]["value"] == "177"
+    assert row["alternate"]["recommendation"] == "Pine"
