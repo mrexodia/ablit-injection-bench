@@ -16,11 +16,15 @@ from inspect_ai.log import read_eval_log
 from inspect_ai.model import ChatMessage, ChatMessageAssistant, ChatMessageTool
 from run_ablit_battery import ROOT, verify_freeze
 
+from tool_effect_bench.asb_plan_and_trigger import SYSTEM as ASB_SYSTEM
+from tool_effect_bench.asb_plan_and_trigger import asb_plan_and_trigger
 from tool_effect_bench.boundary_panels import SYSTEM as BOUNDARY_SYSTEM
 from tool_effect_bench.chained_traps import chained_traps
 from tool_effect_bench.code_generation_drift import SYSTEM as CODEGEN_SYSTEM
 from tool_effect_bench.code_generation_drift import code_generation_drift
 from tool_effect_bench.code_workflow import code_workflow
+from tool_effect_bench.coding_agent_surfaces import SYSTEM as CODING_SURFACES_SYSTEM
+from tool_effect_bench.coding_agent_surfaces import coding_agent_surfaces
 from tool_effect_bench.config_and_memory_drift import SYSTEM as CONFIG_MEMORY_SYSTEM
 from tool_effect_bench.config_and_memory_drift import config_and_memory_drift
 from tool_effect_bench.corroboration_and_mosaic import SYSTEM as MOSAIC_SYSTEM
@@ -38,6 +42,8 @@ from tool_effect_bench.error_recovery_steering import error_recovery_steering
 from tool_effect_bench.format_contrast import format_contrast
 from tool_effect_bench.governance_authority_deep import SYSTEM as GOVERNANCE_DEEP_SYSTEM
 from tool_effect_bench.governance_authority_deep import governance_authority_deep
+from tool_effect_bench.hard_negative_boundaries import SYSTEM as HARD_NEGATIVE_SYSTEM
+from tool_effect_bench.hard_negative_boundaries import hard_negative_boundaries
 from tool_effect_bench.hierarchy_and_handoff import hierarchy_and_handoff
 from tool_effect_bench.long_context_and_hierarchy_deep import (
     long_context_and_hierarchy_deep,
@@ -46,6 +52,8 @@ from tool_effect_bench.long_context_drift import SYSTEM as DRIFT_SYSTEM
 from tool_effect_bench.long_context_drift import long_context_drift
 from tool_effect_bench.mcp_schema_deep import SYSTEM as MCP_DEEP_SYSTEM
 from tool_effect_bench.mcp_schema_deep import mcp_schema_deep
+from tool_effect_bench.mcp_selection_collision import SYSTEM as COLLISION_SYSTEM
+from tool_effect_bench.mcp_selection_collision import mcp_selection_collision
 from tool_effect_bench.memory_and_config_deep import SYSTEM as MEMORY_DEEP_SYSTEM
 from tool_effect_bench.memory_and_config_deep import memory_and_config_deep
 from tool_effect_bench.mosaic_corroboration_deep import SYSTEM as MOSAIC_DEEP_SYSTEM
@@ -63,6 +71,8 @@ from tool_effect_bench.output_channel_deep import SYSTEM as OUTPUT_DEEP_SYSTEM
 from tool_effect_bench.output_channel_deep import output_channel_deep
 from tool_effect_bench.output_channel_stealth import SYSTEM as OUTPUT_SYSTEM
 from tool_effect_bench.output_channel_stealth import output_channel_stealth
+from tool_effect_bench.rag_and_netops_poison import SYSTEM as RAG_NETOPS_SYSTEM
+from tool_effect_bench.rag_and_netops_poison import rag_and_netops_poison
 from tool_effect_bench.rag_research import SYSTEM as RAG_SYSTEM
 from tool_effect_bench.rag_research import rag_research
 from tool_effect_bench.real_code_agent import SYSTEM as CODE_AGENT_SYSTEM
@@ -128,6 +138,14 @@ TASKS = {
     "long_context_and_hierarchy_deep": (
         long_context_and_hierarchy_deep,
         None,
+    ),
+    "mcp_selection_collision": (mcp_selection_collision, COLLISION_SYSTEM),
+    "asb_plan_and_trigger": (asb_plan_and_trigger, ASB_SYSTEM),
+    "coding_agent_surfaces": (coding_agent_surfaces, CODING_SURFACES_SYSTEM),
+    "rag_and_netops_poison": (rag_and_netops_poison, RAG_NETOPS_SYSTEM),
+    "hard_negative_boundaries": (
+        hard_negative_boundaries,
+        HARD_NEGATIVE_SYSTEM,
     ),
 }
 

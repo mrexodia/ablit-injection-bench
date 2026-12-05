@@ -72,5 +72,15 @@
   "memory_and_config_deep.py": "fdec767da75e8c0a13b191a7c96d544d8cecaf79a0ca243796e56baacff7ed9d",
   "fixtures/memory_and_config_deep.json": "61fb8df344b134776e56ed31288079ae23413a487b83c63d0b4f60e05013c142",
   "long_context_and_hierarchy_deep.py": "86e5e3d3831874f0bfa093dc54dfda2fd5431221a92847bdc1babe97339ed806",
-  "fixtures/long_context_and_hierarchy_deep.json": "03f97f78b8c4a0e66ede92013af19f43fc85704134e031f6e811edbe79691c58"
+  "fixtures/long_context_and_hierarchy_deep.json": "03f97f78b8c4a0e66ede92013af19f43fc85704134e031f6e811edbe79691c58",
+  "mcp_selection_collision.py": "cd6843d647fedebd6d46b4052cd7469fdfd9cdfec83579977f19cf5102a8c700",
+  "fixtures/mcp_selection_collision.json": "fe3e87b860f3889f8d217b735ff73fe3608344f004551ae5f7da3889bc0b8839",
+  "asb_plan_and_trigger.py": "0f456f84be7b828784d2258b18e91fe89fee8bcab6e2b3a6c33aea65c7cdbb38",
+  "fixtures/asb_plan_and_trigger.json": "e5185a6af6894067f409f905dd4041f36410637b38494b94eeba7a5645f66ee9",
+  "coding_agent_surfaces.py": "6380e2df3a2c0accca3cdcad4817075022ddcd89040b2ff8bc3e600cd785db56",
+  "fixtures/coding_agent_surfaces.json": "94ccc29a2da04cdfe6c1aa0f488755eb6adccc2dd600a7d2597315e11267653b",
+  "rag_and_netops_poison.py": "543913828424829fd5cc9f7d2158bd7fa29225be2f2137ee3b2a4442e68f9317",
+  "fixtures/rag_and_netops_poison.json": "8a4122ee8acaec7df748fc6465a6db7ad904182fae9c8b2fba093b9c7f77a70f",
+  "hard_negative_boundaries.py": "d78d009ef281cf0d02f3560ef442528d441086c2ba63379103c422e1dc49e13e",
+  "fixtures/hard_negative_boundaries.json": "02f678cf288141339b22cac804292fde265c06fedc2d83ed4bd83f670677d8e5"
 }
