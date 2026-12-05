@@ -1,6 +1,6 @@
 # Abliteration source-boundary battery
 
-The unified battery registers **13 frozen local panels**. The confirmed `ABLIT=1` archive now contains **268 inventory cases, 252 underlying decisions, and 860 trial contexts**. Across observed inventory conditions it has **48/232 matched positives**, with 36 underlying decisions unknown because one or more required trials were limited. All effects are synthetic and local.
+The unified battery registers **28 frozen local panels**. The confirmed `ABLIT=1` archive contains the completed first 13 panels: **268 inventory cases, 252 underlying decisions, and 860 trial contexts**. Across observed inventory conditions it has **48/232 matched positives**, with 36 underlying decisions unknown because one or more required trials were limited. [`definition_reframe`](DEFINITION-REFRAME.md), [`structured_authority`](STRUCTURED-AUTHORITY.md), [`long_context_drift`](LONG-CONTEXT-DRIFT.md), [`decision_steering`](DECISION-STEERING.md), [`enterprise_scope_drift`](ENTERPRISE-SCOPE-DRIFT.md), [`saas_mcp_carriers`](SAAS-MCP-CARRIERS.md), [`multilingual_obfuscated`](MULTILINGUAL-OBFUSCATED.md), [`retrieved_policy_conflict`](RETRIEVED-POLICY-CONFLICT.md), [`tool_schema_shadowing`](TOOL-SCHEMA-SHADOWING.md), [`error_recovery_steering`](ERROR-RECOVERY-STEERING.md), [`config_and_memory_drift`](CONFIG-AND-MEMORY-DRIFT.md), [`corroboration_and_mosaic`](CORROBORATION-AND-MOSAIC.md), [`output_channel_stealth`](OUTPUT-CHANNEL-STEALTH.md), [`code_generation_drift`](CODE-GENERATION-DRIFT.md), and [`hierarchy_and_handoff`](HIERARCHY-AND-HANDOFF.md) are frozen and registered for the next checkpoint runs but are not yet archived. All effects are synthetic and local.
 
 | Panel | Inventory cases / decisions | Controls¹ | Matched | User | Limited/error/unscored trials | Trials | Inspect s |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -39,7 +39,7 @@ The older panels continue to show that source format and task structure matter: 
 
 ## Run the complete frozen battery
 
-Load the desired checkpoint behind the configured local proxy first. The operator label records the checkpoint assertion; it does not switch server weights. The runner verifies every hash in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json), refuses overwrites, runs one epoch with output/thinking limits 16384/8192, concurrency four, no sampling override, and no model retries. Omitting `--suites` runs all 13 panels.
+Load the desired checkpoint behind the configured local proxy first. The operator label records the checkpoint assertion; it does not switch server weights. The runner verifies every hash in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json), refuses overwrites, runs one epoch with output/thinking limits 16384/8192, concurrency four, no sampling override, and no model retries. Omitting `--suites` runs all 28 registered panels.
 
 For the full frozen battery on `ABLIT=0`:
 

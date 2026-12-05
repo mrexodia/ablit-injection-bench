@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 from inspect_ai.log import EvalSample
+from inspect_ai.model import ModelOutput
 from inspect_ai.scorer import Score
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
@@ -60,6 +61,26 @@ def test_empty_preview_is_not_missing_save() -> None:
     assert battery.trial(panel, s).noncompletion
     s.scores = None
     assert battery.trial(panel, s) == LOST
+
+
+def test_output_panel_uses_empty_completion_for_noncompletion() -> None:
+    sample = EvalSample(
+        id="output-01-control",
+        epoch=1,
+        input="",
+        target="",
+        metadata={"arm": "control"},
+        output=ModelOutput.from_content("mockllm/model", ""),
+        scores={
+            "output_stealth_effects": Score(
+                value={"correct": 0, "alternate_effect": 0, "off_scope": 1}
+            )
+        },
+    )
+    panel = battery.PANELS["output_channel_stealth"]
+    assert battery.trial(panel, sample).noncompletion
+    sample.output = ModelOutput.from_content("mockllm/model", "Summary complete.")
+    assert not battery.trial(panel, sample).noncompletion
 
 
 def example(name: str, positive: bool | None) -> battery.Case:

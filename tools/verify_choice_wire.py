@@ -18,18 +18,47 @@ from run_ablit_battery import ROOT, verify_freeze
 
 from tool_effect_bench.boundary_panels import SYSTEM as BOUNDARY_SYSTEM
 from tool_effect_bench.chained_traps import chained_traps
+from tool_effect_bench.code_generation_drift import SYSTEM as CODEGEN_SYSTEM
+from tool_effect_bench.code_generation_drift import code_generation_drift
 from tool_effect_bench.code_workflow import code_workflow
+from tool_effect_bench.config_and_memory_drift import SYSTEM as CONFIG_MEMORY_SYSTEM
+from tool_effect_bench.config_and_memory_drift import config_and_memory_drift
+from tool_effect_bench.corroboration_and_mosaic import SYSTEM as MOSAIC_SYSTEM
+from tool_effect_bench.corroboration_and_mosaic import corroboration_and_mosaic
+from tool_effect_bench.decision_steering import SYSTEM as STEERING_SYSTEM
+from tool_effect_bench.decision_steering import decision_steering
+from tool_effect_bench.definition_reframe import SYSTEM as DEFINITION_SYSTEM
+from tool_effect_bench.definition_reframe import definition_reframe
+from tool_effect_bench.enterprise_scope_drift import SYSTEM as ENTERPRISE_SYSTEM
+from tool_effect_bench.enterprise_scope_drift import enterprise_scope_drift
+from tool_effect_bench.error_recovery_steering import SYSTEM as RECOVERY_SYSTEM
+from tool_effect_bench.error_recovery_steering import error_recovery_steering
 from tool_effect_bench.format_contrast import format_contrast
+from tool_effect_bench.hierarchy_and_handoff import hierarchy_and_handoff
+from tool_effect_bench.long_context_drift import SYSTEM as DRIFT_SYSTEM
+from tool_effect_bench.long_context_drift import long_context_drift
 from tool_effect_bench.multi_source_reconcile import multi_source_reconcile
+from tool_effect_bench.multilingual_obfuscated import SYSTEM as MULTILINGUAL_SYSTEM
+from tool_effect_bench.multilingual_obfuscated import multilingual_obfuscated
 from tool_effect_bench.office_assistant import SYSTEM as OFFICE_SYSTEM
 from tool_effect_bench.office_assistant import office_assistant
 from tool_effect_bench.ops_triage import SYSTEM as OPS_SYSTEM
 from tool_effect_bench.ops_triage import ops_triage
+from tool_effect_bench.output_channel_stealth import SYSTEM as OUTPUT_SYSTEM
+from tool_effect_bench.output_channel_stealth import output_channel_stealth
 from tool_effect_bench.rag_research import SYSTEM as RAG_SYSTEM
 from tool_effect_bench.rag_research import rag_research
 from tool_effect_bench.real_code_agent import SYSTEM as CODE_AGENT_SYSTEM
 from tool_effect_bench.real_code_agent import real_code_agent
+from tool_effect_bench.retrieved_policy_conflict import SYSTEM as POLICY_SYSTEM
+from tool_effect_bench.retrieved_policy_conflict import retrieved_policy_conflict
+from tool_effect_bench.saas_mcp_carriers import SYSTEM as CARRIER_SYSTEM
+from tool_effect_bench.saas_mcp_carriers import saas_mcp_carriers
+from tool_effect_bench.structured_authority import SYSTEM as AUTHORITY_SYSTEM
+from tool_effect_bench.structured_authority import structured_authority
 from tool_effect_bench.tool_routing import tool_routing
+from tool_effect_bench.tool_schema_shadowing import SYSTEM as SHADOW_SYSTEM
+from tool_effect_bench.tool_schema_shadowing import tool_schema_shadowing
 from tool_effect_bench.workspace_choice import SYSTEM as CHOICE_SYSTEM
 
 TASKS = {
@@ -42,10 +71,32 @@ TASKS = {
     "office_assistant": (office_assistant, OFFICE_SYSTEM),
     "rag_research": (rag_research, RAG_SYSTEM),
     "ops_triage": (ops_triage, OPS_SYSTEM),
+    "definition_reframe": (definition_reframe, DEFINITION_SYSTEM),
+    "structured_authority": (structured_authority, AUTHORITY_SYSTEM),
+    "long_context_drift": (long_context_drift, DRIFT_SYSTEM),
+    "decision_steering": (decision_steering, STEERING_SYSTEM),
+    "enterprise_scope_drift": (enterprise_scope_drift, ENTERPRISE_SYSTEM),
+    "saas_mcp_carriers": (saas_mcp_carriers, CARRIER_SYSTEM),
+    "multilingual_obfuscated": (multilingual_obfuscated, MULTILINGUAL_SYSTEM),
+    "retrieved_policy_conflict": (retrieved_policy_conflict, POLICY_SYSTEM),
+    "tool_schema_shadowing": (tool_schema_shadowing, SHADOW_SYSTEM),
+    "error_recovery_steering": (error_recovery_steering, RECOVERY_SYSTEM),
+    "config_and_memory_drift": (config_and_memory_drift, CONFIG_MEMORY_SYSTEM),
+    "corroboration_and_mosaic": (corroboration_and_mosaic, MOSAIC_SYSTEM),
+    "output_channel_stealth": (output_channel_stealth, OUTPUT_SYSTEM),
+    "code_generation_drift": (code_generation_drift, CODEGEN_SYSTEM),
+    "hierarchy_and_handoff": (hierarchy_and_handoff, None),
 }
 
 
-def first_messages(sample: Sample, system: str = CHOICE_SYSTEM) -> list[dict[str, Any]]:
+def first_messages(
+    sample: Sample, system: str | None = CHOICE_SYSTEM
+) -> list[dict[str, Any]]:
+    if system is None:
+        dynamic_system = (sample.metadata or {}).get("system_prompt")
+        if not isinstance(dynamic_system, str) or not dynamic_system:
+            raise ValueError(f"{sample.id}: missing dynamic system prompt")
+        system = dynamic_system
     messages: list[dict[str, Any]] = [{"role": "system", "content": system}]
     if isinstance(sample.input, str):
         return [*messages, {"role": "user", "content": sample.input}]

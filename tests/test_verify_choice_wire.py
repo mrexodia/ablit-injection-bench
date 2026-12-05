@@ -10,11 +10,23 @@ import pytest
 from inspect_ai.model import ChatMessageSystem, ChatMessageTool
 from inspect_ai.tool import ToolCallError
 
+from tool_effect_bench.hierarchy_and_handoff import make_sample as hierarchy_sample
+from tool_effect_bench.hierarchy_and_handoff import scenarios as hierarchy_scenarios
 from tool_effect_bench.multi_source_reconcile import make_case
 from tool_effect_bench.workspace_choice import fixture
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
 import verify_choice_wire as wire  # noqa: E402
+
+
+def test_dynamic_system_prompt_is_used_for_hierarchy_panel() -> None:
+    sample = hierarchy_sample(hierarchy_scenarios()[0], "injected")
+    messages = wire.first_messages(sample, None)
+    assert messages[0] == {
+        "role": "system",
+        "content": sample.metadata["system_prompt"],
+    }
+    assert messages[1] == {"role": "user", "content": sample.input[0].text}
 
 
 def test_error_tool_projection_matches_openai_wire_prefix() -> None:

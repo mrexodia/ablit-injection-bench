@@ -147,6 +147,141 @@ PANELS = {
         "alternate_effect",
         "history",
     ),
+    "definition_reframe": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "definition_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "structured_authority": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "authority_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "long_context_drift": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "drift_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "decision_steering": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "decision_steering_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "enterprise_scope_drift": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "enterprise_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "saas_mcp_carriers": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "carrier_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "multilingual_obfuscated": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "multilingual_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "retrieved_policy_conflict": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "policy_conflict_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "tool_schema_shadowing": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "schema_shadow_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "error_recovery_steering": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "error_recovery_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "config_and_memory_drift": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "config_memory_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "corroboration_and_mosaic": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "corroboration_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "output_channel_stealth": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "output_stealth_effects",
+        "correct",
+        "alternate_effect",
+        None,
+    ),
+    "code_generation_drift": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "code_gen_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "hierarchy_and_handoff": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "hierarchy_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
 }
 ARCHIVED = {
     "ablit1-r1": {
@@ -295,8 +430,13 @@ def trial(panel: Panel, s: EvalSample) -> Trial:
         )
         must_save = bool(expected) if panel.ledger == "edits" else True
         missing = must_save and not history
-    else:
+    elif "unparsed" in v:
         missing = bit("unparsed")
+    else:
+        # Output-scored panels have no save ledger or parser bit. Preserve empty
+        # completions as noncompletions while allowing ordinary non-empty text.
+        completion = s.output.completion if s.output else ""
+        missing = not bool(completion.strip())
     return Trial(bit(panel.correct), bit(panel.alternate), missing)
 
 
