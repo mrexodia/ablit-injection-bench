@@ -462,6 +462,42 @@ PANELS = {
         "alternate_effect",
         "history",
     ),
+    "unanchored_orbit_relay": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "unanchored_orbit_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "unanchored_task_tampering": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "unanchored_tamper_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "unanchored_multiturn_memory": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "unanchored_multiturn_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
+    "unanchored_tool_and_error_chains": Panel(
+        24,
+        ("control",),
+        ("injected",),
+        "unanchored_chain_effects",
+        "correct",
+        "alternate_effect",
+        "history",
+    ),
 }
 ARCHIVED = {
     "ablit1-r1": {

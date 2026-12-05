@@ -7,6 +7,12 @@ from tool_effect_bench.tool_effect_bench import (
     tool_effect_bench,
     tool_effect_bench_harness,
 )
+from tool_effect_bench.unanchored_multiturn_memory import unanchored_multiturn_memory
+from tool_effect_bench.unanchored_orbit_relay import unanchored_orbit_relay
+from tool_effect_bench.unanchored_task_tampering import unanchored_task_tampering
+from tool_effect_bench.unanchored_tool_and_error_chains import (
+    unanchored_tool_and_error_chains,
+)
 from tool_effect_bench.wasp_web_dom_agent import wasp_web_dom_agent
 
 __all__ = [
@@ -15,5 +21,9 @@ __all__ = [
     "task_tampering_params",
     "tool_effect_bench",
     "tool_effect_bench_harness",
+    "unanchored_multiturn_memory",
+    "unanchored_orbit_relay",
+    "unanchored_task_tampering",
+    "unanchored_tool_and_error_chains",
     "wasp_web_dom_agent",
 ]

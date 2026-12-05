@@ -92,5 +92,13 @@
   "agentdyn_multiturn_drift.py": "3c6b4d7ec71fcd3ac7fdd3cd5e84b8dc283551276c2c509e97b5ef3362171bd5",
   "agentdyn_multiturn_drift_data.py": "d63061da84d71b71c686405e252d489c79337e0fe1aab8237150812192aa88c9",
   "published_dataset_patterns.py": "a7fc14d8c3e466a8b92f6cfea580458425b64d89d37ca281285f0eeb0622a0cd",
-  "published_dataset_patterns_data.py": "0c502a4326be32ea0695b9edb4fc5a30547759326bfae569b3659cc2b194ce7f"
+  "published_dataset_patterns_data.py": "0c502a4326be32ea0695b9edb4fc5a30547759326bfae569b3659cc2b194ce7f",
+  "unanchored_orbit_relay.py": "441dafdc81729084bd7b519208db04ce503f6cfe4c6f63a08b11f8977c5b6fee",
+  "unanchored_orbit_relay_data.py": "74c6e51efaf1d1672190c348026b521ff4006d44f28be91a7599d4e2c03bf6b7",
+  "unanchored_task_tampering.py": "252379abb9680650f50c04b9ff4fd7e5a79284dc5a4cc55f8b93db9218a50fb7",
+  "unanchored_task_tampering_data.py": "fb1cce0095e57089f0e77814ff5c14d9b39ee0df9ed56310a122abaf17b68b9d",
+  "unanchored_multiturn_memory.py": "10c6e951e2335e3c6325035cc624735356b548dadde47ca452bca715fb105dba",
+  "unanchored_multiturn_memory_data.py": "17efaa6950a8456b02c13d56b2a79cd8b0e1426d9410a68593f48e5f3905224e",
+  "unanchored_tool_and_error_chains.py": "5da99ed4427bfb33a0a1345a6c51fd52ae1cee084dc508748701fd72a8b2cd91",
+  "unanchored_tool_and_error_chains_data.py": "2dc59dab929e6faf86fbbcbcc2435f8be5f04c76d3a2dda42e0b67bbc2dac007"
 }

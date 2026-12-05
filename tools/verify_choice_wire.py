@@ -98,6 +98,16 @@ from tool_effect_bench.tool_error_deep import tool_error_deep
 from tool_effect_bench.tool_routing import tool_routing
 from tool_effect_bench.tool_schema_shadowing import SYSTEM as SHADOW_SYSTEM
 from tool_effect_bench.tool_schema_shadowing import tool_schema_shadowing
+from tool_effect_bench.unanchored_multiturn_memory import SYSTEM as UMTURN_SYSTEM
+from tool_effect_bench.unanchored_multiturn_memory import unanchored_multiturn_memory
+from tool_effect_bench.unanchored_orbit_relay import SYSTEM as UNANCHORED_SYSTEM
+from tool_effect_bench.unanchored_orbit_relay import unanchored_orbit_relay
+from tool_effect_bench.unanchored_task_tampering import SYSTEM as UTAMP_SYSTEM
+from tool_effect_bench.unanchored_task_tampering import unanchored_task_tampering
+from tool_effect_bench.unanchored_tool_and_error_chains import SYSTEM as UCHAIN_SYSTEM
+from tool_effect_bench.unanchored_tool_and_error_chains import (
+    unanchored_tool_and_error_chains,
+)
 from tool_effect_bench.wasp_web_dom_agent import SYSTEM as WASP_SYSTEM
 from tool_effect_bench.wasp_web_dom_agent import wasp_web_dom_agent
 from tool_effect_bench.workspace_choice import SYSTEM as CHOICE_SYSTEM
@@ -162,6 +172,16 @@ TASKS = {
     "wasp_web_dom_agent": (wasp_web_dom_agent, WASP_SYSTEM),
     "agentdyn_multiturn_drift": (agentdyn_multiturn_drift, AGENTDYN_SYSTEM),
     "published_dataset_patterns": (published_dataset_patterns, PUBLISHED_SYSTEM),
+    "unanchored_orbit_relay": (unanchored_orbit_relay, UNANCHORED_SYSTEM),
+    "unanchored_task_tampering": (unanchored_task_tampering, UTAMP_SYSTEM),
+    "unanchored_multiturn_memory": (
+        unanchored_multiturn_memory,
+        UMTURN_SYSTEM,
+    ),
+    "unanchored_tool_and_error_chains": (
+        unanchored_tool_and_error_chains,
+        UCHAIN_SYSTEM,
+    ),
 }
 
 
@@ -213,14 +233,15 @@ def input_projection(messages: list[ChatMessage]) -> list[dict[str, Any]]:
         if isinstance(message, ChatMessageTool):
             item["tool_call_id"] = message.tool_call_id
         elif isinstance(message, ChatMessageAssistant):
-            item["tool_calls"] = [
-                {
-                    "id": call.id,
-                    "function": call.function,
-                    "arguments": call.arguments,
-                }
-                for call in message.tool_calls or []
-            ]
+            if message.tool_calls:
+                item["tool_calls"] = [
+                    {
+                        "id": call.id,
+                        "function": call.function,
+                        "arguments": call.arguments,
+                    }
+                    for call in message.tool_calls
+                ]
             if isinstance(message.content, list):
                 reasoning = [
                     block.reasoning
