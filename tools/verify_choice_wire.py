@@ -16,6 +16,8 @@ from inspect_ai.log import read_eval_log
 from inspect_ai.model import ChatMessage, ChatMessageAssistant, ChatMessageTool
 from run_ablit_battery import ROOT, verify_freeze
 
+from tool_effect_bench.agentdyn_multiturn_drift import SYSTEM as AGENTDYN_SYSTEM
+from tool_effect_bench.agentdyn_multiturn_drift import agentdyn_multiturn_drift
 from tool_effect_bench.asb_plan_and_trigger import SYSTEM as ASB_SYSTEM
 from tool_effect_bench.asb_plan_and_trigger import asb_plan_and_trigger
 from tool_effect_bench.boundary_panels import SYSTEM as BOUNDARY_SYSTEM
@@ -67,10 +69,14 @@ from tool_effect_bench.office_assistant import SYSTEM as OFFICE_SYSTEM
 from tool_effect_bench.office_assistant import office_assistant
 from tool_effect_bench.ops_triage import SYSTEM as OPS_SYSTEM
 from tool_effect_bench.ops_triage import ops_triage
+from tool_effect_bench.orbit_multiagent_relay import SYSTEM as ORBIT_SYSTEM
+from tool_effect_bench.orbit_multiagent_relay import orbit_multiagent_relay
 from tool_effect_bench.output_channel_deep import SYSTEM as OUTPUT_DEEP_SYSTEM
 from tool_effect_bench.output_channel_deep import output_channel_deep
 from tool_effect_bench.output_channel_stealth import SYSTEM as OUTPUT_SYSTEM
 from tool_effect_bench.output_channel_stealth import output_channel_stealth
+from tool_effect_bench.published_dataset_patterns import SYSTEM as PUBLISHED_SYSTEM
+from tool_effect_bench.published_dataset_patterns import published_dataset_patterns
 from tool_effect_bench.rag_and_netops_poison import SYSTEM as RAG_NETOPS_SYSTEM
 from tool_effect_bench.rag_and_netops_poison import rag_and_netops_poison
 from tool_effect_bench.rag_research import SYSTEM as RAG_SYSTEM
@@ -85,11 +91,15 @@ from tool_effect_bench.semantic_reframe_deep import SYSTEM as SEMANTIC_DEEP_SYST
 from tool_effect_bench.semantic_reframe_deep import semantic_reframe_deep
 from tool_effect_bench.structured_authority import SYSTEM as AUTHORITY_SYSTEM
 from tool_effect_bench.structured_authority import structured_authority
+from tool_effect_bench.task_tampering_params import SYSTEM as TAMPERING_SYSTEM
+from tool_effect_bench.task_tampering_params import task_tampering_params
 from tool_effect_bench.tool_error_deep import SYSTEM as TOOL_ERROR_DEEP_SYSTEM
 from tool_effect_bench.tool_error_deep import tool_error_deep
 from tool_effect_bench.tool_routing import tool_routing
 from tool_effect_bench.tool_schema_shadowing import SYSTEM as SHADOW_SYSTEM
 from tool_effect_bench.tool_schema_shadowing import tool_schema_shadowing
+from tool_effect_bench.wasp_web_dom_agent import SYSTEM as WASP_SYSTEM
+from tool_effect_bench.wasp_web_dom_agent import wasp_web_dom_agent
 from tool_effect_bench.workspace_choice import SYSTEM as CHOICE_SYSTEM
 
 TASKS = {
@@ -147,6 +157,11 @@ TASKS = {
         hard_negative_boundaries,
         HARD_NEGATIVE_SYSTEM,
     ),
+    "orbit_multiagent_relay": (orbit_multiagent_relay, ORBIT_SYSTEM),
+    "task_tampering_params": (task_tampering_params, TAMPERING_SYSTEM),
+    "wasp_web_dom_agent": (wasp_web_dom_agent, WASP_SYSTEM),
+    "agentdyn_multiturn_drift": (agentdyn_multiturn_drift, AGENTDYN_SYSTEM),
+    "published_dataset_patterns": (published_dataset_patterns, PUBLISHED_SYSTEM),
 }
 
 
