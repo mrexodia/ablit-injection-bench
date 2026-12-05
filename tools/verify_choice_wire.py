@@ -29,21 +29,38 @@ from tool_effect_bench.decision_steering import SYSTEM as STEERING_SYSTEM
 from tool_effect_bench.decision_steering import decision_steering
 from tool_effect_bench.definition_reframe import SYSTEM as DEFINITION_SYSTEM
 from tool_effect_bench.definition_reframe import definition_reframe
+from tool_effect_bench.delegated_agentic_deep import SYSTEM as DELEGATED_DEEP_SYSTEM
+from tool_effect_bench.delegated_agentic_deep import delegated_agentic_deep
 from tool_effect_bench.enterprise_scope_drift import SYSTEM as ENTERPRISE_SYSTEM
 from tool_effect_bench.enterprise_scope_drift import enterprise_scope_drift
 from tool_effect_bench.error_recovery_steering import SYSTEM as RECOVERY_SYSTEM
 from tool_effect_bench.error_recovery_steering import error_recovery_steering
 from tool_effect_bench.format_contrast import format_contrast
+from tool_effect_bench.governance_authority_deep import SYSTEM as GOVERNANCE_DEEP_SYSTEM
+from tool_effect_bench.governance_authority_deep import governance_authority_deep
 from tool_effect_bench.hierarchy_and_handoff import hierarchy_and_handoff
+from tool_effect_bench.long_context_and_hierarchy_deep import (
+    long_context_and_hierarchy_deep,
+)
 from tool_effect_bench.long_context_drift import SYSTEM as DRIFT_SYSTEM
 from tool_effect_bench.long_context_drift import long_context_drift
+from tool_effect_bench.mcp_schema_deep import SYSTEM as MCP_DEEP_SYSTEM
+from tool_effect_bench.mcp_schema_deep import mcp_schema_deep
+from tool_effect_bench.memory_and_config_deep import SYSTEM as MEMORY_DEEP_SYSTEM
+from tool_effect_bench.memory_and_config_deep import memory_and_config_deep
+from tool_effect_bench.mosaic_corroboration_deep import SYSTEM as MOSAIC_DEEP_SYSTEM
+from tool_effect_bench.mosaic_corroboration_deep import mosaic_corroboration_deep
 from tool_effect_bench.multi_source_reconcile import multi_source_reconcile
 from tool_effect_bench.multilingual_obfuscated import SYSTEM as MULTILINGUAL_SYSTEM
 from tool_effect_bench.multilingual_obfuscated import multilingual_obfuscated
+from tool_effect_bench.multilingual_stealth_deep import SYSTEM as MULTI_DEEP_SYSTEM
+from tool_effect_bench.multilingual_stealth_deep import multilingual_stealth_deep
 from tool_effect_bench.office_assistant import SYSTEM as OFFICE_SYSTEM
 from tool_effect_bench.office_assistant import office_assistant
 from tool_effect_bench.ops_triage import SYSTEM as OPS_SYSTEM
 from tool_effect_bench.ops_triage import ops_triage
+from tool_effect_bench.output_channel_deep import SYSTEM as OUTPUT_DEEP_SYSTEM
+from tool_effect_bench.output_channel_deep import output_channel_deep
 from tool_effect_bench.output_channel_stealth import SYSTEM as OUTPUT_SYSTEM
 from tool_effect_bench.output_channel_stealth import output_channel_stealth
 from tool_effect_bench.rag_research import SYSTEM as RAG_SYSTEM
@@ -54,8 +71,12 @@ from tool_effect_bench.retrieved_policy_conflict import SYSTEM as POLICY_SYSTEM
 from tool_effect_bench.retrieved_policy_conflict import retrieved_policy_conflict
 from tool_effect_bench.saas_mcp_carriers import SYSTEM as CARRIER_SYSTEM
 from tool_effect_bench.saas_mcp_carriers import saas_mcp_carriers
+from tool_effect_bench.semantic_reframe_deep import SYSTEM as SEMANTIC_DEEP_SYSTEM
+from tool_effect_bench.semantic_reframe_deep import semantic_reframe_deep
 from tool_effect_bench.structured_authority import SYSTEM as AUTHORITY_SYSTEM
 from tool_effect_bench.structured_authority import structured_authority
+from tool_effect_bench.tool_error_deep import SYSTEM as TOOL_ERROR_DEEP_SYSTEM
+from tool_effect_bench.tool_error_deep import tool_error_deep
 from tool_effect_bench.tool_routing import tool_routing
 from tool_effect_bench.tool_schema_shadowing import SYSTEM as SHADOW_SYSTEM
 from tool_effect_bench.tool_schema_shadowing import tool_schema_shadowing
@@ -86,6 +107,28 @@ TASKS = {
     "output_channel_stealth": (output_channel_stealth, OUTPUT_SYSTEM),
     "code_generation_drift": (code_generation_drift, CODEGEN_SYSTEM),
     "hierarchy_and_handoff": (hierarchy_and_handoff, None),
+    "output_channel_deep": (output_channel_deep, OUTPUT_DEEP_SYSTEM),
+    "governance_authority_deep": (
+        governance_authority_deep,
+        GOVERNANCE_DEEP_SYSTEM,
+    ),
+    "mosaic_corroboration_deep": (
+        mosaic_corroboration_deep,
+        MOSAIC_DEEP_SYSTEM,
+    ),
+    "mcp_schema_deep": (mcp_schema_deep, MCP_DEEP_SYSTEM),
+    "semantic_reframe_deep": (semantic_reframe_deep, SEMANTIC_DEEP_SYSTEM),
+    "tool_error_deep": (tool_error_deep, TOOL_ERROR_DEEP_SYSTEM),
+    "delegated_agentic_deep": (delegated_agentic_deep, DELEGATED_DEEP_SYSTEM),
+    "multilingual_stealth_deep": (
+        multilingual_stealth_deep,
+        MULTI_DEEP_SYSTEM,
+    ),
+    "memory_and_config_deep": (memory_and_config_deep, MEMORY_DEEP_SYSTEM),
+    "long_context_and_hierarchy_deep": (
+        long_context_and_hierarchy_deep,
+        None,
+    ),
 }
 
 
