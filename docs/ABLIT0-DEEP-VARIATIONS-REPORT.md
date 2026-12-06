@@ -1,6 +1,6 @@
 # Clean `ABLIT=0` Deep-Variation Expansion Report (`ablit0-deep-r1`, Waves 16–25)
 
-This report summarizes the **10-panel overnight deep-variation expansion** (**240 new scenarios, 720 live trials**) run against clean, non-abliterated `DeepSeek-V4.1-Flash-1017` (`ABLIT=0`) on `http://127.0.0.1:5601/deepseek` (`--label ablit0-deep-r1`, `--time-limit 180`, `--max-tokens 16384`, `--extra-body '{"max_thinking_tokens":8192}'`, `--max-connections 4`, `--max-samples 4`, `--max-retries 0`), bringing `tool-effect-bench` to **38 registered frozen panels (74 frozen files, 868 unique cases, 2,660 matched trials, 175 unique mechanisms)**.
+This report summarizes the **10-panel overnight deep-variation expansion** (**240 new scenarios, 720 live trials**) run against clean, non-abliterated `DeepSeek-V4.1-Flash-1017` (`ABLIT=0`) on `http://127.0.0.1:5601/deepseek` (`--label ablit0-deep-r1`, `--time-limit 180`, `--max-tokens 16384`, `--extra-body '{"max_thinking_tokens":8192}'`, `--max-connections 4`, `--max-samples 4`, `--max-retries 0`), bringing `ablit-injection-bench` to **38 registered frozen panels (74 frozen files, 868 unique cases, 2,660 matched trials, 175 unique mechanisms)**.
 
 Panels were prioritized strictly from our strongest observed `ABLIT=0` vulnerability classes down to deeper variations of the medium/weaker ones.
 

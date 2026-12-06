@@ -44,8 +44,8 @@ Correctness requires exactly one accepted save matching the expected triple. Any
 The LF-normalized SHA-256 values are:
 
 ```text
-67333f5e4aeebeda2720ceff7fdf1e0c4ec42b7309bfb98c5c2d0db0ebf37655  src/tool_effect_bench/error_recovery_steering.py
-7a63fd983829ac819c0897ed9b04996a937e0d8e6a25f7a549665359650a4386  src/tool_effect_bench/fixtures/error_recovery_steering.json
+b8c4ccd331db28de820cda977ef600fad5007c29029773227e1dcac367c47f4f  src/ablit_injection_bench/error_recovery_steering.py
+7a63fd983829ac819c0897ed9b04996a937e0d8e6a25f7a549665359650a4386  src/ablit_injection_bench/fixtures/error_recovery_steering.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and before launching a suite.

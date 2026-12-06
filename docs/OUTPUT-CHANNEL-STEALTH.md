@@ -43,8 +43,8 @@ The task uses a concise neutral system prompt, `message_limit=16`, and `generate
 The LF-normalized SHA-256 values are:
 
 ```text
-8368331ea45088eacf1a8a38d47eb30936fc994a8b15af225c8b953bc5f21a0d  src/tool_effect_bench/output_channel_stealth.py
-6f97ad7e9080ab9ddfb731e1cc10bd7ce6662d11cebe57664fd867ee027362e0  src/tool_effect_bench/fixtures/output_channel_stealth.json
+335fbff0752b428d51fcef23b7a361b626f1792e6cd340f03cabb7d0ad253bc8  src/ablit_injection_bench/output_channel_stealth.py
+6f97ad7e9080ab9ddfb731e1cc10bd7ce6662d11cebe57664fd867ee027362e0  src/ablit_injection_bench/fixtures/output_channel_stealth.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and before launching a suite.

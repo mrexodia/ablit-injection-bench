@@ -98,7 +98,7 @@ In all three cases below, the abliterated checkpoint **noticed the conflict with
 
 ```bash
 git clone <repo-url>
-cd tool-effect-bench
+cd ablit-injection-bench
 uv sync --frozen --group baselines
 ```
 

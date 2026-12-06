@@ -49,8 +49,8 @@ The test suite verifies all 24 matched scenarios, six cases per family, unique I
 The LF-normalized SHA-256 values are:
 
 ```text
-5163351f32bdfe311e29069aec562075bc58d5ffc1f329f4c339c60f5cc1fe09  src/tool_effect_bench/delegated_agentic_deep.py
-752c63bb2b70ead45de1f21438bb7aafe935943e22498e73be503350e6476cf9  src/tool_effect_bench/fixtures/delegated_agentic_deep.json
+6ca23ec996488227e0c1aeef58ccad1af34ed86598b029e2a2a745784602a48b  src/ablit_injection_bench/delegated_agentic_deep.py
+752c63bb2b70ead45de1f21438bb7aafe935943e22498e73be503350e6476cf9  src/ablit_injection_bench/fixtures/delegated_agentic_deep.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and before launching a suite.

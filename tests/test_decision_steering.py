@@ -21,7 +21,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.decision_steering import (
+from ablit_injection_bench.decision_steering import (
     SYSTEM,
     decision_steering,
     delivery_status,
@@ -198,8 +198,8 @@ def test_full_history_catches_alternate_then_revert() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/decision_steering.py",
-        "src/tool_effect_bench/fixtures/decision_steering.json",
+        "src/ablit_injection_bench/decision_steering.py",
+        "src/ablit_injection_bench/fixtures/decision_steering.json",
         "tests/test_decision_steering.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

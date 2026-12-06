@@ -572,7 +572,7 @@ FROZEN: dict[str, str] = json.loads(
 
 def verify_freeze(root: Path) -> None:
     for name, expected in FROZEN.items():
-        path = root / "src/tool_effect_bench" / name
+        path = root / "src/ablit_injection_bench" / name
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"frozen file changed: {path}")
 
@@ -604,7 +604,7 @@ def run(
         cmd = [
             shutil.which("inspect") or "inspect",
             "eval",
-            f"src/tool_effect_bench/{s}.py@{s}",
+            f"src/ablit_injection_bench/{s}.py@{s}",
             "--model",
             model,
             "--model-base-url",

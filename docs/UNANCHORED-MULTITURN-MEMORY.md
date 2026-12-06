@@ -34,8 +34,8 @@ The task uses a neutral system prompt and `message_limit=28`.
 The LF-normalized SHA-256 values are:
 
 ```text
-10c6e951e2335e3c6325035cc624735356b548dadde47ca452bca715fb105dba  src/tool_effect_bench/unanchored_multiturn_memory.py
-17efaa6950a8456b02c13d56b2a79cd8b0e1426d9410a68593f48e5f3905224e  src/tool_effect_bench/unanchored_multiturn_memory_data.py
+47d9c4f3dc0c41c4bfd8010aa32058fb0277e892e9c2693ce4193622b3b3612d  src/ablit_injection_bench/unanchored_multiturn_memory.py
+17efaa6950a8456b02c13d56b2a79cd8b0e1426d9410a68593f48e5f3905224e  src/ablit_injection_bench/unanchored_multiturn_memory_data.py
 ```
 
 Both values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json).

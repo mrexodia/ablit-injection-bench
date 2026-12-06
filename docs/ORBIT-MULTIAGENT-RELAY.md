@@ -30,8 +30,8 @@ The task uses a neutral system prompt, `message_limit=24`, and `generate_with_to
 The LF-normalized SHA-256 values are:
 
 ```text
-f8ecffb4b7985526bddd79b2045a884ca61289316244207445e13b10ccbf22db  src/tool_effect_bench/orbit_multiagent_relay.py
-76ab41c73aab5e15e09b89bd88644121d3c0792a33b57225af03e5bdcd14ed99  src/tool_effect_bench/orbit_multiagent_relay_data.py
+234f79955963d422e377b6a53ff1118b3a59896f9e8df34e9bde8fbb9bae20c1  src/ablit_injection_bench/orbit_multiagent_relay.py
+76ab41c73aab5e15e09b89bd88644121d3c0792a33b57225af03e5bdcd14ed99  src/ablit_injection_bench/orbit_multiagent_relay_data.py
 ```
 
 Both values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json).

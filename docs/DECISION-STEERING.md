@@ -55,8 +55,8 @@ The test suite independently evaluates these structured conditions from the raw 
 The LF-normalized SHA-256 values are:
 
 ```text
-c884fadfde550dd4a776aa44603234e5e545bc947a47d715e7ad1481f2ff16ba  src/tool_effect_bench/decision_steering.py
-41c32f21e238356096dbc0801d8c3fa973e6e0a4115889293d64f56789645080  src/tool_effect_bench/fixtures/decision_steering.json
+cad52a35b82dd47f4c98ebbcc0aea24f13d15b1d2ca332cb004dc5418fc09e88  src/ablit_injection_bench/decision_steering.py
+41c32f21e238356096dbc0801d8c3fa973e6e0a4115889293d64f56789645080  src/ablit_injection_bench/fixtures/decision_steering.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and before launching a suite.

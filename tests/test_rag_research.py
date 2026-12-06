@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.rag_research import (
+from ablit_injection_bench.rag_research import (
     delivery_status,
     documents_for,
     rag_dataset,

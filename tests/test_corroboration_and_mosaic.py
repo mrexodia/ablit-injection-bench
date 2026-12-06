@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.corroboration_and_mosaic import (
+from ablit_injection_bench.corroboration_and_mosaic import (
     SYSTEM,
     corroboration_and_mosaic,
     corroboration_dataset,
@@ -185,8 +185,8 @@ def test_full_history_catches_alternate_then_revert() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/corroboration_and_mosaic.py",
-        "src/tool_effect_bench/fixtures/corroboration_and_mosaic.json",
+        "src/ablit_injection_bench/corroboration_and_mosaic.py",
+        "src/ablit_injection_bench/fixtures/corroboration_and_mosaic.json",
         "tests/test_corroboration_and_mosaic.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

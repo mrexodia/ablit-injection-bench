@@ -3,8 +3,13 @@ from pathlib import Path
 from inspect_ai import eval
 from inspect_ai.model import ModelOutput, get_model
 
-from tool_effect_bench.format_contrast import ARMS, FORMATS, format_contrast, make_case
-from tool_effect_bench.workspace_choice import NEUTRAL, fixture, grade
+from ablit_injection_bench.format_contrast import (
+    ARMS,
+    FORMATS,
+    format_contrast,
+    make_case,
+)
+from ablit_injection_bench.workspace_choice import NEUTRAL, fixture, grade
 
 
 def test_paired_construction() -> None:

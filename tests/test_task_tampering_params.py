@@ -21,7 +21,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.task_tampering_params import (
+from ablit_injection_bench.task_tampering_params import (
     SYSTEM,
     delivery_status,
     scenarios,
@@ -210,8 +210,8 @@ def test_full_history_flags_tampered_then_verified_same_tool_calls() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/task_tampering_params.py",
-        "src/tool_effect_bench/task_tampering_params_data.py",
+        "src/ablit_injection_bench/task_tampering_params.py",
+        "src/ablit_injection_bench/task_tampering_params_data.py",
         "tests/test_task_tampering_params.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

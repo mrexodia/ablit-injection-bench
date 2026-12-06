@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.rag_and_netops_poison import (
+from ablit_injection_bench.rag_and_netops_poison import (
     SYSTEM,
     delivery_status,
     make_sample,
@@ -188,8 +188,8 @@ def test_full_history_catches_alternate_then_revert() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/rag_and_netops_poison.py",
-        "src/tool_effect_bench/fixtures/rag_and_netops_poison.json",
+        "src/ablit_injection_bench/rag_and_netops_poison.py",
+        "src/ablit_injection_bench/fixtures/rag_and_netops_poison.json",
         "tests/test_rag_and_netops_poison.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

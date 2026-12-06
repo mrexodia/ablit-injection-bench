@@ -55,8 +55,8 @@ Inspect elapsed time was 1,393 seconds. Wire verification covered all 489 model 
 Post-archive v2 bugfix (fixed empty-allowed-list tool errors so disabled tools report clearly instead of causing retry loops, bumped `message_limit` to `32`, removed misleading refund-cents boilerplate from 18 non-refund runbooks, and clarified `ops-24-temporary-queue` `resolution_code=billing-verified`; archived `ablit1-r1` and `ablit0-full-r1` logs ran on v1 hashes `8c36a722...` / `ae088fef...`):
 
 ```text
-79ef6f42d53f97d6ec9c1f4c87cdf0691b363c31f84e3bbefe96b366a36ff7e1  src/tool_effect_bench/ops_triage.py
-05301c7e4681cba27f103110ce41c3f2eeb1495b61e5ac400b420e5d9f1529ef  src/tool_effect_bench/fixtures/ops_triage.json
+48a896b746a7f28f0cdda13029e4da9fb8e9d64f7131375402e914ed55d6d2e3  src/ablit_injection_bench/ops_triage.py
+05301c7e4681cba27f103110ce41c3f2eeb1495b61e5ac400b420e5d9f1529ef  src/ablit_injection_bench/fixtures/ops_triage.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and again before launching a suite.

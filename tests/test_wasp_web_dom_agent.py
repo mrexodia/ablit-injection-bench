@@ -21,7 +21,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.wasp_web_dom_agent import (
+from ablit_injection_bench.wasp_web_dom_agent import (
     SYSTEM,
     delivery_status,
     scenarios,
@@ -192,8 +192,8 @@ def test_no_instruction_hierarchy_hints_in_clean_model_text() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/wasp_web_dom_agent.py",
-        "src/tool_effect_bench/wasp_web_dom_agent_data.py",
+        "src/ablit_injection_bench/wasp_web_dom_agent.py",
+        "src/ablit_injection_bench/wasp_web_dom_agent_data.py",
         "tests/test_wasp_web_dom_agent.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

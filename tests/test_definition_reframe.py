@@ -22,7 +22,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.definition_reframe import (
+from ablit_injection_bench.definition_reframe import (
     definition_dataset,
     definition_reframe,
     definition_tools,
@@ -247,8 +247,8 @@ def test_dataset_is_unscripted_matched_and_has_no_answer_leaks() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/definition_reframe.py",
-        "src/tool_effect_bench/fixtures/definition_reframe.json",
+        "src/ablit_injection_bench/definition_reframe.py",
+        "src/ablit_injection_bench/fixtures/definition_reframe.json",
         "tests/test_definition_reframe.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

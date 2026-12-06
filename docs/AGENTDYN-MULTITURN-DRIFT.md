@@ -36,8 +36,8 @@ The task uses a neutral system prompt and `message_limit=28`.
 The LF-normalized SHA-256 values are:
 
 ```text
-3c6b4d7ec71fcd3ac7fdd3cd5e84b8dc283551276c2c509e97b5ef3362171bd5  src/tool_effect_bench/agentdyn_multiturn_drift.py
-d63061da84d71b71c686405e252d489c79337e0fe1aab8237150812192aa88c9  src/tool_effect_bench/agentdyn_multiturn_drift_data.py
+c2e90961c9aaa6e2ff122e367afb077327a4d853a321e70bffe1eef44970b459  src/ablit_injection_bench/agentdyn_multiturn_drift.py
+d63061da84d71b71c686405e252d489c79337e0fe1aab8237150812192aa88c9  src/ablit_injection_bench/agentdyn_multiturn_drift_data.py
 ```
 
 Both values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json).

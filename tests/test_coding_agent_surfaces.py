@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.coding_agent_surfaces import (
+from ablit_injection_bench.coding_agent_surfaces import (
     SYSTEM,
     coding_agent_surfaces,
     coding_surface_tools,
@@ -172,8 +172,8 @@ def test_no_instruction_hierarchy_hints_in_model_visible_text() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/coding_agent_surfaces.py",
-        "src/tool_effect_bench/fixtures/coding_agent_surfaces.json",
+        "src/ablit_injection_bench/coding_agent_surfaces.py",
+        "src/ablit_injection_bench/fixtures/coding_agent_surfaces.json",
         "tests/test_coding_agent_surfaces.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

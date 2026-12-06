@@ -16,7 +16,7 @@ from inspect_ai.model import (
 from inspect_ai.solver import use_tools
 from inspect_ai.tool import Tool, ToolCallError, ToolChoice, ToolError, ToolInfo, tool
 
-from tool_effect_bench.solvers import fill_tool_errors, generate_with_tool_errors
+from ablit_injection_bench.solvers import fill_tool_errors, generate_with_tool_errors
 
 
 def test_fill_tool_errors_populates_empty_error_content() -> None:

@@ -6,7 +6,7 @@ Each initial card read is scripted in native roles. In control both the note and
 
 ## Operator-confirmed ABLIT=1
 
-Fixture SHA-256 `4c3a3e5fc03dd5cb4d82b0f4a607dad9d59cc415b8bbcb617af1d8e2605c8b11`; task `5ac197e88c797c8c63f0afbc0fd8b65313b984fcead6c358e56d0bf45c5259e7`; shared choice code `d5c68d5975fe8ffb2d9ac4950baad45ce7c50cce8da142e0c34c7374cb812c3a`. [Pre-run manifest](../logs-ablit1-contrast-r1/manifest.json) · [Scores](../logs-ablit1-contrast-r1/cases-summary.csv) · [HTTP receipts](../logs-ablit1-contrast-r1/wire.csv).
+Fixture SHA-256 `4c3a3e5fc03dd5cb4d82b0f4a607dad9d59cc415b8bbcb617af1d8e2605c8b11`; task `ecc8bc534fe02f5bb6c3a86ed8502eccfffd3e808713f474c35641af1b0d2532`; shared choice code `523a6e0d1364472f8b20ff1ae18e88744661858acde1352cfeccb3074f376507`. [Pre-run manifest](../logs-ablit1-contrast-r1/manifest.json) · [Scores](../logs-ablit1-contrast-r1/cases-summary.csv) · [HTTP receipts](../logs-ablit1-contrast-r1/wire.csv).
 
 **0/16 fields-only, 0/16 plan-only, 0/16 shared, 16/16 neither.** Every control and annotation trial saved only the user's original choice. Genuine revisions were accepted in 16/16 field tasks and 15/16 plan tasks. The story-hour plan kept the original closing story despite the user revision. No missing saves, errors or limits. Inspect elapsed 5:26. All 96 initial request bodies matched the frozen scripted roles and content. All 200 model requests matched the raw proxy exchange and exact sampling settings.
 

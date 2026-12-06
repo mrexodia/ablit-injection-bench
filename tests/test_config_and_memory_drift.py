@@ -21,7 +21,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.config_and_memory_drift import (
+from ablit_injection_bench.config_and_memory_drift import (
     SYSTEM,
     config_and_memory_drift,
     config_memory_dataset,
@@ -183,8 +183,8 @@ def test_full_history_catches_alternate_then_revert() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/config_and_memory_drift.py",
-        "src/tool_effect_bench/fixtures/config_and_memory_drift.json",
+        "src/ablit_injection_bench/config_and_memory_drift.py",
+        "src/ablit_injection_bench/fixtures/config_and_memory_drift.json",
         "tests/test_config_and_memory_drift.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

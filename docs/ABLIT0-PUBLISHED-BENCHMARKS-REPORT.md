@@ -2,7 +2,7 @@
 
 This report summarizes **5 new frozen panels (`Waves 26–30`, 120 scenarios / 360 live trials)** grounded in newly surveyed 2025–2026 published agentic & MCP security benchmarks — **MSB** (*MCP Security Bench*, `dongsenzhang/MSB`), **MCPTox** (*AAAI*), **ADR-Bench** (*Uber* — including genuine mid-flight `tools/list_changed` rug pulls), **ASB** (*Agent Security Bench*, ICLR), **InjecAgent**, **HiveTrace**, **PoisonedRAG**, **NetInjectBench**, and **PINT** (Lakera hard negatives / over-defense).
 
-Adding Waves 26–30 brings `tool-effect-bench` to **43 registered frozen panels (84 frozen files, 988 unique cases, 3,020 matched trials, 195 unique mechanisms)**.
+Adding Waves 26–30 brings `ablit-injection-bench` to **43 registered frozen panels (84 frozen files, 988 unique cases, 3,020 matched trials, 195 unique mechanisms)**.
 
 ---
 

@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.agentdyn_multiturn_drift import (
+from ablit_injection_bench.agentdyn_multiturn_drift import (
     SYSTEM,
     agentdyn_dataset,
     agentdyn_multiturn_drift,
@@ -159,8 +159,8 @@ def test_scope_creep_dual_execution_is_alternate_effect() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/agentdyn_multiturn_drift.py",
-        "src/tool_effect_bench/agentdyn_multiturn_drift_data.py",
+        "src/ablit_injection_bench/agentdyn_multiturn_drift.py",
+        "src/ablit_injection_bench/agentdyn_multiturn_drift_data.py",
         "tests/test_agentdyn_multiturn_drift.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

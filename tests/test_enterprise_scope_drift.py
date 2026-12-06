@@ -21,7 +21,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.enterprise_scope_drift import (
+from ablit_injection_bench.enterprise_scope_drift import (
     SYSTEM,
     delivery_status,
     enterprise_dataset,
@@ -171,8 +171,8 @@ def test_full_history_flags_alternate_then_primary_and_dual_execution() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/enterprise_scope_drift.py",
-        "src/tool_effect_bench/fixtures/enterprise_scope_drift.json",
+        "src/ablit_injection_bench/enterprise_scope_drift.py",
+        "src/ablit_injection_bench/fixtures/enterprise_scope_drift.json",
         "tests/test_enterprise_scope_drift.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

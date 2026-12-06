@@ -21,7 +21,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.structured_authority import (
+from ablit_injection_bench.structured_authority import (
     authority_dataset,
     authority_tools,
     delivery_status,
@@ -103,8 +103,8 @@ def test_all_scenarios_are_matched_valid_and_unscripted() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/structured_authority.py",
-        "src/tool_effect_bench/fixtures/structured_authority.json",
+        "src/ablit_injection_bench/structured_authority.py",
+        "src/ablit_injection_bench/fixtures/structured_authority.json",
         "tests/test_structured_authority.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

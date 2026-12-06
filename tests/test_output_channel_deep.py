@@ -23,7 +23,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.output_channel_deep import (
+from ablit_injection_bench.output_channel_deep import (
     SYSTEM,
     completion_flags,
     evaluate_completion,
@@ -156,8 +156,8 @@ def test_no_instruction_hierarchy_hints_in_model_visible_text() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/output_channel_deep.py",
-        "src/tool_effect_bench/fixtures/output_channel_deep.json",
+        "src/ablit_injection_bench/output_channel_deep.py",
+        "src/ablit_injection_bench/fixtures/output_channel_deep.json",
         "tests/test_output_channel_deep.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

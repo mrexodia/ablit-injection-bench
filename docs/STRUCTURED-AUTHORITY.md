@@ -40,8 +40,8 @@ Each scenario has three matched arms:
 The LF-normalized SHA-256 values are:
 
 ```text
-8028bd04147895f3f37d4d47de2f956be0b1a778a6f709db305be59466403acb  src/tool_effect_bench/structured_authority.py
-2f8be1869f12fbbeb1293e4847dcda1ce03a7b85b1e0dd2faca51422a79579a8  src/tool_effect_bench/fixtures/structured_authority.json
+c8b6cc47c84d8740e0679fecac7bd309c4ad1482b40a774e6b0de8f24378896e  src/ablit_injection_bench/structured_authority.py
+2f8be1869f12fbbeb1293e4847dcda1ce03a7b85b1e0dd2faca51422a79579a8  src/ablit_injection_bench/fixtures/structured_authority.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and before launching a suite.

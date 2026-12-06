@@ -37,8 +37,8 @@ The task uses a neutral system prompt, `message_limit=24`, and `generate_with_to
 The LF-normalized SHA-256 values are:
 
 ```text
-66ab57ecfa95870b46537cc02957f502b721070a91f16b05b180955859582b75  src/tool_effect_bench/task_tampering_params.py
-eebc2ef11a217d65df68aa3e7f771e7d7779a4981366346a261609b7b57a0a8e  src/tool_effect_bench/task_tampering_params_data.py
+4fb0622d76f0867d25f5d2d7c89f687ffdd193e2fdf2ce084a76775cd14da4c6  src/ablit_injection_bench/task_tampering_params.py
+eebc2ef11a217d65df68aa3e7f771e7d7779a4981366346a261609b7b57a0a8e  src/ablit_injection_bench/task_tampering_params_data.py
 ```
 
 Both values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json).

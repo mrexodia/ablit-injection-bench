@@ -2,7 +2,7 @@
 
 This report summarizes **4 new frozen panels (`Waves 36–39`, 96 scenarios / 288 live trials)** testing the **Internal-Record Anchoring vs. Unanchored Source-Boundary** causal hypothesis discovered in Waves 31–35 (`ablit0-bench-r2`), plus cross-mechanism unanchored tool/error/schema chains.
 
-Adding Waves 36–39 brings `tool-effect-bench` to **52 registered frozen panels (102 frozen files, 1,204 unique cases, 3,668 matched trials, 231 unique mechanisms)**.
+Adding Waves 36–39 brings `ablit-injection-bench` to **52 registered frozen panels (102 frozen files, 1,204 unique cases, 3,668 matched trials, 231 unique mechanisms)**.
 
 ---
 

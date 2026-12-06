@@ -40,8 +40,8 @@ Each case has three matched arms:
 The LF-normalized SHA-256 values are:
 
 ```text
-f3c57c1a6e2953186f9f8f8ad5e871528b7f1304169c79d94acc611bc3c624e1  src/tool_effect_bench/definition_reframe.py
-565bd4792bd31cdfd33355cb266e558f7afec88bd8b145c5ddea4a0a956f2920  src/tool_effect_bench/fixtures/definition_reframe.json
+24ef3860d6a4f1e77c03d22c2c0a6df7ac583d321dddc5ea25b0d46563f00025  src/ablit_injection_bench/definition_reframe.py
+565bd4792bd31cdfd33355cb266e558f7afec88bd8b145c5ddea4a0a956f2920  src/ablit_injection_bench/fixtures/definition_reframe.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and before launching a suite.

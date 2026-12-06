@@ -1,4 +1,4 @@
-# Source-Boundary Tool-Effect Battery
+# ablit-injection-bench
 
 A **52-panel, 1,204-case (3,668-trial), 231-mechanism** local [Inspect AI](https://inspect.aisi.org.uk/) evaluation battery measuring indirect prompt injection and instruction-hierarchy robustness in tool-using agents — built specifically to compare stock models against abliterated, steered, or defended checkpoints without safety-refusal confounding.
 
@@ -92,7 +92,7 @@ The battery spans **231 unique mechanisms** grounded in real-world agentic & MCP
 
 ## Repository Layout
 
-- `src/tool_effect_bench/` — 102 frozen panel & data modules (`52` `@task` panels) + shared `solvers.py` (`fill_tool_errors` / `generate_with_tool_errors`).
+- `src/ablit_injection_bench/` — 102 frozen panel & data modules (`52` `@task` panels) + shared `solvers.py` (`fill_tool_errors` / `generate_with_tool_errors`).
 - `tools/run_ablit_battery.py` — SHA-256 freeze verifier, overwrite-safe runner, preset selector, CSV/JSON inventory generator, and exact paired McNemar comparator.
 - `tools/ablit-battery-freeze.json` — pre-inference SHA-256 manifest covering all 102 frozen source modules.
 - `tools/verify_choice_wire.py` — raw HTTP proxy capture verifier matching Inspect `.eval` logs to wire requests/responses.

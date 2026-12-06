@@ -1,4 +1,4 @@
-from tool_effect_bench.boundary_panels import (
+from ablit_injection_bench.boundary_panels import (
     code_dataset,
     format_dataset,
     queue_dataset,

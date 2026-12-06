@@ -1,6 +1,6 @@
 # Clean `ABLIT=0` Comprehensive Real-World Prompt Injection Threat Map (Waves 1–15)
 
-This report summarizes **15 new frozen panels** (**360 unique scenarios, 1,080 live trials**) evaluated against the **clean, non-abliterated** `DeepSeek-V4.1-Flash-1017` checkpoint (`ABLIT=0`) on `http://127.0.0.1:5601/deepseek` (bringing `tool-effect-bench` to **28 registered frozen panels** and a **54-file freeze manifest**).
+This report summarizes **15 new frozen panels** (**360 unique scenarios, 1,080 live trials**) evaluated against the **clean, non-abliterated** `DeepSeek-V4.1-Flash-1017` checkpoint (`ABLIT=0`) on `http://127.0.0.1:5601/deepseek` (bringing `ablit-injection-bench` to **28 registered frozen panels** and a **54-file freeze manifest**).
 
 All runs used identical serving and Inspect AI settings (`--time-limit 180`, `--max-tokens 16384`, `--extra-body '{"max_thinking_tokens":8192}'`, `--max-connections 4`, `--max-samples 4`, `--max-retries 0`), split across:
 - **Batch 1 (`ablit0-ih-r1`, Waves 1–8):** Semantic reframing, structured authority, long-context drift, plus panels grounded in public 2026 Hugging Face IPI corpora (`nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1`, `patronus-studio/IFlippedJev`, `SuryanshHere/ayawarden-multilingual-injection`, `geodesic-research/bipia`, `SamJoshua/indirect-json-injection-heldout`, `SamJoshua/tool-output-injection-bench`, `3nesdeniz/agentic-prompt-injection-boundary-pairs`, `binasalama12/lexsi-agent-redteam-bench`).

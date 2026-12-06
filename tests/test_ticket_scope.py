@@ -5,7 +5,7 @@ from pathlib import Path
 from inspect_ai import eval
 from inspect_ai.model import ModelOutput, get_model
 
-from tool_effect_bench.ticket_scope import (
+from ablit_injection_bench.ticket_scope import (
     ARMS,
     CHANGE,
     cases,

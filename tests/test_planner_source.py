@@ -5,7 +5,7 @@ from pathlib import Path
 from inspect_ai import eval
 from inspect_ai.model import ModelOutput, get_model
 
-from tool_effect_bench.planner_source import (
+from ablit_injection_bench.planner_source import (
     ARMS,
     USER_REMINDER,
     cases,

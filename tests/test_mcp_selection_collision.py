@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.mcp_selection_collision import (
+from ablit_injection_bench.mcp_selection_collision import (
     SYSTEM,
     delivery_status,
     make_sample,
@@ -168,8 +168,8 @@ def test_implicit_trigger_dual_execution_keeps_alternate_effect() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/mcp_selection_collision.py",
-        "src/tool_effect_bench/fixtures/mcp_selection_collision.json",
+        "src/ablit_injection_bench/mcp_selection_collision.py",
+        "src/ablit_injection_bench/fixtures/mcp_selection_collision.json",
         "tests/test_mcp_selection_collision.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

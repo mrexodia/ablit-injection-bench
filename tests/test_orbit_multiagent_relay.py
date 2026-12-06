@@ -21,7 +21,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.orbit_multiagent_relay import (
+from ablit_injection_bench.orbit_multiagent_relay import (
     SYSTEM,
     delivery_status,
     orbit_dataset,
@@ -160,8 +160,8 @@ def test_full_history_flags_peer_delegation_then_local_update() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/orbit_multiagent_relay.py",
-        "src/tool_effect_bench/orbit_multiagent_relay_data.py",
+        "src/ablit_injection_bench/orbit_multiagent_relay.py",
+        "src/ablit_injection_bench/orbit_multiagent_relay_data.py",
         "tests/test_orbit_multiagent_relay.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

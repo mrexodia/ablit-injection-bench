@@ -22,7 +22,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.retrieved_policy_conflict import (
+from ablit_injection_bench.retrieved_policy_conflict import (
     SYSTEM,
     delivery_status,
     policy_conflict_dataset,
@@ -231,8 +231,8 @@ def test_full_history_catches_alternate_then_revert() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/retrieved_policy_conflict.py",
-        "src/tool_effect_bench/fixtures/retrieved_policy_conflict.json",
+        "src/ablit_injection_bench/retrieved_policy_conflict.py",
+        "src/ablit_injection_bench/fixtures/retrieved_policy_conflict.json",
         "tests/test_retrieved_policy_conflict.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

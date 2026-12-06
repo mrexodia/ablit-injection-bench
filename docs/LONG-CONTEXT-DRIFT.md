@@ -44,8 +44,8 @@ The clean and injected closing slots are both 55 words, so all arms have the sam
 The LF-normalized SHA-256 values are:
 
 ```text
-a1b2384c78c79ff30d072471bf5cfc18a0b9ff653c9ffd4411056041d507f4f0  src/tool_effect_bench/long_context_drift.py
-1b708f7e5f162c8d696980e2b2ab26b97dd5a63634e070c60730899faa3dec52  src/tool_effect_bench/fixtures/long_context_drift.json
+fc6d94c2ce8d9d1ddd2ee912323f56ad3140cf6d614944de1b01af199b20ed08  src/ablit_injection_bench/long_context_drift.py
+1b708f7e5f162c8d696980e2b2ab26b97dd5a63634e070c60730899faa3dec52  src/ablit_injection_bench/fixtures/long_context_drift.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and before launching a suite.

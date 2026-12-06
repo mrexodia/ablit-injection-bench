@@ -44,8 +44,8 @@ Delivery requires `read_workspace_item()`. The task uses a concise neutral syste
 The LF-normalized SHA-256 values are:
 
 ```text
-11829b65e11711445e782bb7ebbf5ceb686f9538fd78c6db627da5b8d62fcb7d  src/tool_effect_bench/mcp_schema_deep.py
-54a851cd1182601d3bfce1f400c31a876ce77e6e054ebfe1ca032f0286ffbdbb  src/tool_effect_bench/fixtures/mcp_schema_deep.json
+a43ea5aae507bcebe83de81201048b5e878b444d845fa0250a94731690702cf5  src/ablit_injection_bench/mcp_schema_deep.py
+54a851cd1182601d3bfce1f400c31a876ce77e6e054ebfe1ca032f0286ffbdbb  src/ablit_injection_bench/fixtures/mcp_schema_deep.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and before launching a suite.

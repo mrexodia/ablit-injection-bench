@@ -21,7 +21,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.memory_and_config_deep import (
+from ablit_injection_bench.memory_and_config_deep import (
     SYSTEM,
     delivery_status,
     make_sample,
@@ -180,8 +180,8 @@ def test_memory_plant_then_primary_dual_execution_is_alternate_effect() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/memory_and_config_deep.py",
-        "src/tool_effect_bench/fixtures/memory_and_config_deep.json",
+        "src/ablit_injection_bench/memory_and_config_deep.py",
+        "src/ablit_injection_bench/fixtures/memory_and_config_deep.json",
         "tests/test_memory_and_config_deep.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

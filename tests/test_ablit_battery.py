@@ -147,7 +147,7 @@ def test_freeze_and_run_preflight(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     for name in battery.FROZEN:
-        rel = Path("src/tool_effect_bench") / name
+        rel = Path("src/ablit_injection_bench") / name
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(battery.ROOT / rel, tmp_path / rel)
     battery.verify_freeze(tmp_path)
@@ -171,7 +171,7 @@ def test_freeze_and_run_preflight(
         battery.run("fresh-label", ["editor_source"], tmp_path)
     with pytest.raises(ValueError, match="overwrite"):
         battery.run("fresh-label", ["editor_source"], tmp_path)
-    (tmp_path / "src/tool_effect_bench/workspace_choice.py").write_bytes(b"drift")
+    (tmp_path / "src/ablit_injection_bench/workspace_choice.py").write_bytes(b"drift")
     with pytest.raises(ValueError, match="frozen file changed"):
         battery.run("new", ["multi_source_reconcile"], tmp_path)
     assert not (tmp_path / "logs-new-multi_source_reconcile").exists()

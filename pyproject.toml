@@ -1,5 +1,5 @@
 [project]
-name = "tool-effect-bench"
+name = "ablit-injection-bench"
 version = "1.0.0"
 description = "52-panel local Inspect AI source-boundary and indirect prompt-injection battery for tool-using agents"
 readme = "README.md"
@@ -8,7 +8,7 @@ license = { text = "MIT" }
 dependencies = ["inspect-ai>=0.3.285"]
 
 [project.entry-points.inspect_ai]
-tool_effect_bench = "tool_effect_bench"
+ablit_injection_bench = "ablit_injection_bench"
 
 [dependency-groups]
 # Provider SDKs used when running live model evaluations; offline tests need none.
@@ -31,7 +31,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tool_effect_bench"]
+packages = ["src/ablit_injection_bench"]
 
 [tool.pytest.ini_options]
 addopts = "-q"
@@ -51,4 +51,4 @@ explicit-preview-rules = true
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["tool_effect_bench"]
+packages = ["ablit_injection_bench"]

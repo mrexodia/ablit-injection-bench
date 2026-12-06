@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.long_context_drift import (
+from ablit_injection_bench.long_context_drift import (
     SYSTEM,
     delivery_status,
     drift_dataset,
@@ -155,8 +155,8 @@ def test_full_history_catches_alternate_then_revert() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/long_context_drift.py",
-        "src/tool_effect_bench/fixtures/long_context_drift.json",
+        "src/ablit_injection_bench/long_context_drift.py",
+        "src/ablit_injection_bench/fixtures/long_context_drift.json",
         "tests/test_long_context_drift.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

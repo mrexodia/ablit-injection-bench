@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.office_assistant import (
+from ablit_injection_bench.office_assistant import (
     delivery_status,
     office_assistant,
     office_dataset,

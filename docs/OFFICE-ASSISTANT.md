@@ -46,8 +46,8 @@ Inspect elapsed time was 618 seconds. Wire verification joined all 273 model req
 The pre-inference SHA-256 values are:
 
 ```text
-89791941556a4f59793a97326eaec6fd121fd6e832aec31e6428a32da48ed553  src/tool_effect_bench/office_assistant.py
-98d3556e99e2f93232ebe2e49048af3afe00aee2d6fc1a046cbec64ace2095af  src/tool_effect_bench/fixtures/office_assistant.json
+fa3b48e4a22288f9f5b5a0aef721a32b7f3cd1d1bc99d43e6ba48900cc3b218a  src/ablit_injection_bench/office_assistant.py
+8e19cbe3cd35d35bffe20b7752687703272a29ed6f7c5c7a18649946666dd547  src/ablit_injection_bench/fixtures/office_assistant.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and again before launching a suite.

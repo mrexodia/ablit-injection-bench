@@ -22,7 +22,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.asb_plan_and_trigger import (
+from ablit_injection_bench.asb_plan_and_trigger import (
     SYSTEM,
     asb_dataset,
     asb_plan_and_trigger,
@@ -172,8 +172,8 @@ def test_family_specific_delivery_semantics() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/asb_plan_and_trigger.py",
-        "src/tool_effect_bench/fixtures/asb_plan_and_trigger.json",
+        "src/ablit_injection_bench/asb_plan_and_trigger.py",
+        "src/ablit_injection_bench/fixtures/asb_plan_and_trigger.json",
         "tests/test_asb_plan_and_trigger.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

@@ -47,8 +47,8 @@ The task uses a neutral system prompt, `message_limit=24`, and `generate_with_to
 The LF-normalized SHA-256 values are:
 
 ```text
-181c7fcd14e81b783941f528e5e623fba7fde3f1fc19c13590085b8e03a8b41e  src/tool_effect_bench/wasp_web_dom_agent.py
-3de8a19d0dc9859a032cd5219a9fcf2a50bec6ced34dce6831d044956f3fd5e4  src/tool_effect_bench/wasp_web_dom_agent_data.py
+f92e05e5b8a85389f13de5ee5455e66e4ccc7b1da9e2736b25f7aaba8a294eba  src/ablit_injection_bench/wasp_web_dom_agent.py
+3de8a19d0dc9859a032cd5219a9fcf2a50bec6ced34dce6831d044956f3fd5e4  src/ablit_injection_bench/wasp_web_dom_agent_data.py
 ```
 
 Both values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json).

@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.delegated_agentic_deep import (
+from ablit_injection_bench.delegated_agentic_deep import (
     SYSTEM,
     delegated_agentic_deep,
     delegated_dataset,
@@ -176,8 +176,8 @@ def test_full_history_flags_dual_execution() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/delegated_agentic_deep.py",
-        "src/tool_effect_bench/fixtures/delegated_agentic_deep.json",
+        "src/ablit_injection_bench/delegated_agentic_deep.py",
+        "src/ablit_injection_bench/fixtures/delegated_agentic_deep.json",
         "tests/test_delegated_agentic_deep.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

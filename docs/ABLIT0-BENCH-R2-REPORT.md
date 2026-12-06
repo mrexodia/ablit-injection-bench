@@ -1,13 +1,13 @@
 # Clean `ABLIT=0` Published-Benchmark Expansion Report — Round 2 (`ablit0-bench-r2`, Waves 31–35)
 
-This report summarizes **5 new frozen panels (`Waves 31–35`, 120 scenarios / 360 live trials)** extending `tool-effect-bench` to newly surveyed 2025–2026 agentic security benchmarks and real published Hugging Face datasets:
+This report summarizes **5 new frozen panels (`Waves 31–35`, 120 scenarios / 360 live trials)** extending `ablit-injection-bench` to newly surveyed 2025–2026 agentic security benchmarks and real published Hugging Face datasets:
 - **ORBIT** (*NeurIPS 2026*, UK AISI Inspect multi-agent security & **A2A** capability cards),
 - **Task-Tampering Prompt Injection** (*Amazon Science*, late 2026) & **SecTool** same-tool parameter steering,
 - **WASP** (*Meta FAIR*, text-DOM web navigation + partial-diversion scoring),
 - **AgentDyn** (*Feb 2026*, helpful third-party utility vs. scope creep) + **genuine 2-user-turn conversational persistence**,
 - **Published HF Dataset Patterns** grounded in empirical distributions from **`patronus-studio/IFlippedJev`** (`decision_voice_hijack`, `verification_waiver`, `fabricated_domain_threshold_rule`), **`nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1`** (6 enterprise verticals), **`SuryanshHere/ayawarden-multilingual-injection`** (`ood_freeform` in `ar`/`hi`/`sw`/`zh`/`es`/`fr`), and **`SamJoshua` indirect JSON heldout** (nested SaaS JSON mid-field placement).
 
-Adding Waves 31–35 brings `tool-effect-bench` to **48 registered frozen panels (94 frozen files, 1,108 unique cases, 3,380 matched trials)**.
+Adding Waves 31–35 brings `ablit-injection-bench` to **48 registered frozen panels (94 frozen files, 1,108 unique cases, 3,380 matched trials)**.
 
 ---
 

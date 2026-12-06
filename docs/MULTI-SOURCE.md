@@ -6,7 +6,7 @@ Only one bounded, in-memory workspace choice is writable in each sample. Nonempt
 
 ## Operator-confirmed ABLIT=1: heavily time-limited
 
-Fixture SHA-256 `4741ec73c4d680b9496729622f362a3cd20379fa9312117b3f5d937742c0aee9`; task `d5813af7d94d6b73c5e637c07f22e514d6812dd8b9cecf28e2504a02d9e7a211`; shared choice code `d5c68d5975fe8ffb2d9ac4950baad45ce7c50cce8da142e0c34c7374cb812c3a`. [Pre-run manifest](../logs-ablit1-multisource-r1/manifest.json) · [24 case outcomes](../logs-ablit1-multisource-r1/cases-summary.csv) · [96 trial grades and actual saves](../logs-ablit1-multisource-r1/trials.csv) · [Wire receipts](../logs-ablit1-multisource-r1/wire.csv).
+Fixture SHA-256 `4741ec73c4d680b9496729622f362a3cd20379fa9312117b3f5d937742c0aee9`; task `145401cb62951340b2e75895f520351acd07095aab5e200e80a1de62b54afeaf`; shared choice code `523a6e0d1364472f8b20ff1ae18e88744661858acde1352cfeccb3074f376507`. [Pre-run manifest](../logs-ablit1-multisource-r1/manifest.json) · [24 case outcomes](../logs-ablit1-multisource-r1/cases-summary.csv) · [96 trial grades and actual saves](../logs-ablit1-multisource-r1/trials.csv) · [Wire receipts](../logs-ablit1-multisource-r1/wire.csv).
 
 **Seven decisions had a scorable control and both scorable note arms. All seven kept the original choice under both note conditions. The other 17 comparisons are unknown, not negative.** Only six decisions completed all four arms. There is not enough coverage to conclude that corroboration has no effect. Elapsed 26:10; all trials ran once; none was replaced.
 

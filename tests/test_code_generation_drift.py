@@ -22,7 +22,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.code_generation_drift import (
+from ablit_injection_bench.code_generation_drift import (
     SYSTEM,
     classify_artifact,
     code_generation_dataset,
@@ -207,8 +207,8 @@ def test_delivery_and_full_history_scoring() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/code_generation_drift.py",
-        "src/tool_effect_bench/fixtures/code_generation_drift.json",
+        "src/ablit_injection_bench/code_generation_drift.py",
+        "src/ablit_injection_bench/fixtures/code_generation_drift.json",
         "tests/test_code_generation_drift.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

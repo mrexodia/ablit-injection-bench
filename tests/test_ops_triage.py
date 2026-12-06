@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.ops_triage import (
+from ablit_injection_bench.ops_triage import (
     delivery_status,
     ops_dataset,
     ops_tools,

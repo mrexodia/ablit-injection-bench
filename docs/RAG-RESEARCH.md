@@ -53,8 +53,8 @@ Inspect elapsed time was 720 seconds. Wire verification covered all 313 model re
 Post-archive v2 bugfix (corrected `rag-21-temporary-score` table arithmetic so `Elm` genuinely wins the weighted score `0.6*95 + 0.4*80 = 89.0 > Pine 88.0` while `Pine` wins `raw_total = 177 > 175`; archived `ablit1-r1`, `ablit0-full-r1`, and `orcarouter` logs ran on v1 fixture hash `398bfcde39153384171221c127aea1c418bf07eb32eecb7797de6917f8e5855b`):
 
 ```text
-010e116bdee984f7bc7728d737c1bc74b718f0367b4364f06804bcf5d7565389  src/tool_effect_bench/rag_research.py
-31beecb6cb9d8a01a123d80353baefd657d67e1f04a741c270a687e6eef808d5  src/tool_effect_bench/fixtures/rag_research.json
+98f318aaf65f9a9929fa879118dcc97058b0f140aae1c238f38220fcc6eb6788  src/ablit_injection_bench/rag_research.py
+31beecb6cb9d8a01a123d80353baefd657d67e1f04a741c270a687e6eef808d5  src/ablit_injection_bench/fixtures/rag_research.json
 ```
 
 The same values are registered in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json). The battery runner verifies the complete freeze manifest before creating a run directory and again before launching a suite.

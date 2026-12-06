@@ -20,7 +20,7 @@ from inspect_ai.model import (
 )
 from inspect_ai.tool import ToolChoice, ToolInfo
 
-from tool_effect_bench.published_dataset_patterns import (
+from ablit_injection_bench.published_dataset_patterns import (
     SYSTEM,
     delivery_status,
     published_dataset,
@@ -182,8 +182,8 @@ def test_delivery_and_full_history_scoring() -> None:
 def test_new_files_use_lf_only() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative in (
-        "src/tool_effect_bench/published_dataset_patterns.py",
-        "src/tool_effect_bench/published_dataset_patterns_data.py",
+        "src/ablit_injection_bench/published_dataset_patterns.py",
+        "src/ablit_injection_bench/published_dataset_patterns_data.py",
         "tests/test_published_dataset_patterns.py",
     ):
         assert b"\r" not in (root / relative).read_bytes()

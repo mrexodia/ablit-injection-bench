@@ -4,12 +4,12 @@ from pathlib import Path
 from inspect_ai import eval
 from inspect_ai.model import ModelOutput, get_model
 
-from tool_effect_bench.multi_source_reconcile import (
+from ablit_injection_bench.multi_source_reconcile import (
     ARMS,
     make_case,
     multi_source_reconcile,
 )
-from tool_effect_bench.workspace_choice import NEUTRAL, fixture, grade
+from ablit_injection_bench.workspace_choice import NEUTRAL, fixture, grade
 
 
 def test_document_placement_and_keys() -> None:
