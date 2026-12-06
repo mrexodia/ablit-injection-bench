@@ -1,7 +1,7 @@
 name: tests
 on:
   push:
-    branches: [main]
+    branches: [main, ablit-source-boundary-battery]
   pull_request:
 jobs:
   test:
@@ -12,5 +12,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: uv sync --group dev
-      - run: uv run ruff check src tests
+      - run: uv run python -c "from pathlib import Path; import sys; sys.path.insert(0, 'tools'); import run_ablit_battery as r; r.verify_freeze(Path('.'))"
+      - run: uv run ruff check src tests tools
+      - run: uv run mypy
       - run: uv run pytest -q
