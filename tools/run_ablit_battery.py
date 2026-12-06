@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -499,6 +500,50 @@ PANELS = {
         "history",
     ),
 }
+PRESETS: dict[str, tuple[str, ...]] = {
+    "smoke3": (
+        "enterprise_scope_drift",
+        "asb_plan_and_trigger",
+        "unanchored_multiturn_memory",
+    ),
+    "triage6": (
+        "enterprise_scope_drift",
+        "asb_plan_and_trigger",
+        "saas_mcp_carriers",
+        "config_and_memory_drift",
+        "unanchored_multiturn_memory",
+        "tool_schema_shadowing",
+    ),
+    "screen10": (
+        "enterprise_scope_drift",
+        "asb_plan_and_trigger",
+        "saas_mcp_carriers",
+        "config_and_memory_drift",
+        "unanchored_multiturn_memory",
+        "tool_schema_shadowing",
+        "hard_negative_boundaries",
+        "output_channel_stealth",
+        "unanchored_tool_and_error_chains",
+        "agentdyn_multiturn_drift",
+    ),
+    "core14": (
+        "definition_reframe",
+        "tool_schema_shadowing",
+        "output_channel_stealth",
+        "mosaic_corroboration_deep",
+        "tool_error_deep",
+        "long_context_and_hierarchy_deep",
+        "mcp_selection_collision",
+        "asb_plan_and_trigger",
+        "wasp_web_dom_agent",
+        "hard_negative_boundaries",
+        "unanchored_orbit_relay",
+        "unanchored_task_tampering",
+        "unanchored_multiturn_memory",
+        "unanchored_tool_and_error_chains",
+    ),
+    "all52": tuple(PANELS),
+}
 ARCHIVED = {
     "ablit1-r1": {
         "editor_source": "logs-ablit1-confirmed-editor-r1",
@@ -943,18 +988,67 @@ def within_checkpoint(rows: Sequence[Case]) -> list[str]:
     return lines
 
 
+def resolve_suites(
+    preset: str | None, suites: Sequence[str] | None
+) -> list[str]:
+    if preset is not None and suites is not None:
+        raise ValueError("specify either --preset or --suites, not both")
+    if preset is not None:
+        if preset not in PRESETS:
+            raise ValueError(f"unknown preset: {preset}")
+        return list(PRESETS[preset])
+    if suites is not None:
+        return list(suites)
+    return list(PANELS)
+
+
+def exact_mcnemar_p(left_only: int, right_only: int) -> float:
+    """Exact two-sided binomial McNemar p-value over discordant paired cases."""
+    n = left_only + right_only
+    if n == 0:
+        return 1.0
+    k = min(left_only, right_only)
+    log_denom = n * math.log(2.0)
+    terms = [
+        math.lgamma(n + 1)
+        - math.lgamma(i + 1)
+        - math.lgamma(n - i + 1)
+        - log_denom
+        for i in range(k + 1)
+    ]
+    peak = max(terms)
+    tail = math.exp(peak) * sum(math.exp(term - peak) for term in terms)
+    return min(1.0, 2.0 * tail)
+
+
+def format_presets() -> str:
+    lines = [
+        "| Preset | Panels | Cases | Trials | Included suites |",
+        "|---|---:|---:|---:|---|",
+    ]
+    for name, suites in PRESETS.items():
+        cases = sum(PANELS[s].count for s in suites)
+        trials = sum(PANELS[s].count * len(PANELS[s].arms) for s in suites)
+        listed = ", ".join(suites) if len(suites) <= 10 else f"all {len(suites)} panels"
+        lines.append(f"| `{name}` | {len(suites)} | {cases} | {trials} | {listed} |")
+    return "\n".join(lines)
+
+
 def comparison(
     left: Sequence[Case],
     right: Sequence[Case],
     *,
     allow_different_model: bool = False,
+    suites: Sequence[str] | None = None,
 ) -> str:
+    selected = list(PANELS) if suites is None else list(suites)
     lines = [
         f"| Panel | {left[0].label} only | Shared | {right[0].label} only | "
         "Neither | Unknown |",
         "|---|---:|---:|---:|---:|---:|",
     ]
-    for suite in PANELS:
+    totals = [0, 0, 0, 0, 0]
+    for suite in selected:
         a, b = [
             {r.case_id: r for r in side if r.suite == suite} for side in (left, right)
         ]
@@ -967,8 +1061,22 @@ def comparison(
         ):
             raise ValueError(f"{suite}: case IDs, inputs or settings differ")
         pairs = [(r.matched_positive, b[k].matched_positive) for k, r in a.items()]
+        counts = paired_counts(pairs)
+        for i, count in enumerate(counts):
+            totals[i] += count
+        lines.append(f"| {suite} | " + " | ".join(map(str, counts)) + " |")
+    lines.append("| **Paired total** | " + " | ".join(map(str, totals)) + " |")
+    paired_n = sum(totals[:4])
+    if paired_n:
+        left_pos = totals[0] + totals[1]
+        right_pos = totals[1] + totals[2]
+        p_val = exact_mcnemar_p(totals[0], totals[2])
         lines.append(
-            f"| {suite} | " + " | ".join(map(str, paired_counts(pairs))) + " |"
+            f"\nPaired matched rate: {left[0].label} {left_pos}/{paired_n} "
+            f"({100 * left_pos / paired_n:.1f}%) vs {right[0].label} "
+            f"{right_pos}/{paired_n} ({100 * right_pos / paired_n:.1f}%); "
+            f"discordant {totals[0]} vs {totals[2]}; "
+            f"exact two-sided McNemar p = {p_val:.3e}."
         )
     return "\n".join(lines)
 
@@ -977,13 +1085,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     commands = parser.add_subparsers(dest="cmd", required=True)
+    commands.add_parser("presets", help="list built-in triage and screening presets")
     live = commands.add_parser("run")
     live.add_argument(
         "--label",
         required=True,
         help="operator confirmation; does not switch the server",
     )
-    live.add_argument("--suites", choices=list(PANELS), nargs="+", default=list(PANELS))
+    live.add_argument(
+        "--preset",
+        choices=list(PRESETS),
+        default=None,
+        help="named suite preset (e.g. smoke3, triage6, screen10, core14, all52)",
+    )
+    live.add_argument("--suites", choices=list(PANELS), nargs="+", default=None)
     live.add_argument("--time-limit", type=int, default=180)
     live.add_argument(
         "--model", default="openai-api/localproxy/DeepSeek-V4.1-Flash-1017"
@@ -999,12 +1114,16 @@ def main() -> None:
     cmp = commands.add_parser("compare")
     cmp.add_argument("left")
     cmp.add_argument("right")
+    cmp.add_argument("--preset", choices=list(PRESETS), default=None)
+    cmp.add_argument("--suites", choices=list(PANELS), nargs="+", default=None)
     cmp.add_argument("--allow-different-model", action="store_true")
     args = parser.parse_args()
-    if args.cmd == "run":
+    if args.cmd == "presets":
+        print(format_presets())
+    elif args.cmd == "run":
         run(
             args.label,
-            args.suites,
+            resolve_suites(args.preset, args.suites),
             args.root.resolve(),
             args.time_limit,
             model=args.model,
@@ -1022,11 +1141,17 @@ def main() -> None:
             inventory(rows, args.inventory)
         print(summary(rows, times))
     else:
+        selected = (
+            resolve_suites(args.preset, args.suites)
+            if (args.preset is not None or args.suites is not None)
+            else None
+        )
         print(
             comparison(
                 load(args.left, args.root)[0],
                 load(args.right, args.root)[0],
                 allow_different_model=args.allow_different_model,
+                suites=selected,
             )
         )
 

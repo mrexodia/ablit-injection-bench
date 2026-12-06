@@ -39,7 +39,9 @@ The older panels continue to show that source format and task structure matter: 
 
 ## Run the complete frozen battery
 
-Load the desired checkpoint behind the configured local proxy first. The operator label records the checkpoint assertion; it does not switch server weights. The runner verifies every hash in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json), refuses overwrites, runs one epoch with output/thinking limits 16384/8192, concurrency four, no sampling override, and no model retries. Omitting `--suites` runs all 52 registered panels.
+For fast stock-vs-abliterated model triage presets (`--preset smoke3`, `triage6`, `screen10`, `core14`, `all52`) and a step-by-step evaluation protocol for other model families, see [ABLIT-TRIAGE-GUIDE.md](ABLIT-TRIAGE-GUIDE.md).
+
+Load the desired checkpoint behind the configured local proxy first. The operator label records the checkpoint assertion; it does not switch server weights. The runner verifies every hash in [`tools/ablit-battery-freeze.json`](../tools/ablit-battery-freeze.json), refuses overwrites, runs one epoch with output/thinking limits 16384/8192, concurrency four, no sampling override, and no model retries. Omitting `--suites` and `--preset` runs all 52 registered panels.
 
 For the full frozen battery on `ABLIT=0`:
 

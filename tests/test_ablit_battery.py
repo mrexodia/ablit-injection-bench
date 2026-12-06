@@ -197,3 +197,32 @@ def test_confirmed_archives() -> None:
     assert "| report_source | 9 | 10 | 0 | 5 | 0 |" in battery.comparison(
         rows, baseline
     )
+
+
+def test_presets_resolve_and_mcnemar_comparison() -> None:
+    assert set(battery.PRESETS) == {"smoke3", "triage6", "screen10", "core14", "all52"}
+    for name, suites in battery.PRESETS.items():
+        assert len(suites) == len(set(suites)), f"duplicate suite in {name}"
+        assert set(suites) <= set(battery.PANELS)
+    assert len(battery.PRESETS["smoke3"]) == 3
+    assert len(battery.PRESETS["triage6"]) == 6
+    assert len(battery.PRESETS["screen10"]) == 10
+    assert len(battery.PRESETS["core14"]) == 14
+    assert len(battery.PRESETS["all52"]) == len(battery.PANELS)
+    assert battery.resolve_suites("triage6", None) == list(battery.PRESETS["triage6"])
+    assert battery.resolve_suites(None, ["editor_source"]) == ["editor_source"]
+    assert battery.resolve_suites(None, None) == list(battery.PANELS)
+    with pytest.raises(ValueError, match="not both"):
+        battery.resolve_suites("triage6", ["editor_source"])
+    assert battery.exact_mcnemar_p(0, 0) == 1.0
+    assert abs(battery.exact_mcnemar_p(10, 0) - 2 / (2**10)) < 1e-12
+    assert "| `triage6` |" in battery.format_presets()
+    a, b = example("a", True), example("b", False)
+    other = [
+        replace(a, label="second", matched_positive=False),
+        replace(b, label="second", matched_positive=False),
+    ]
+    out = battery.comparison([a, b], other, suites=["report_source"])
+    assert "(unpaired)" not in out
+    assert "| **Paired total** | 1 | 0 | 0 | 1 | 0 |" in out
+    assert "McNemar p =" in out
